@@ -990,6 +990,7 @@ function metrics(rows, cols){
   var base = mobile ? 10 : 15;
   var sp = Math.max(1, Math.min(base, Math.round(F / (cols * 6.5))));
   var ts = (F - sp * (cols + 1)) / cols;
+  if(cols > 16){ ts = 24; sp = 2; F = cols * ts + (cols + 1) * sp; }   // big boards keep legible tiles; the page scrolls
   var H = rows * ts + (rows + 1) * sp;
   return { rows:rows, cols:cols, F:F, sp:sp, ts:ts, H:H, mobile:mobile };
 }
@@ -1003,11 +1004,12 @@ function buildGrid(rows, cols, menu){
   var frag = document.createDocumentFragment();
   for(var y = 0; y < rows; y++){
     var row = document.createElement("div"); row.className = "grid-row";
-    row.style.marginBottom = (y === rows - 1 ? 0 : M.sp) + "px";
+    row.style.height = "0px";
     for(var x = 0; x < cols; x++){
       var c = document.createElement("div"); c.className = "grid-cell";
       c.style.width = c.style.height = M.ts + "px";
-      c.style.marginRight = (x === cols - 1 ? 0 : M.sp) + "px";
+      c.style.position = "absolute"; c.style.cssFloat = "none"; c.style.margin = "0";
+      c.style.left = (M.ts + M.sp) * x + "px"; c.style.top = (M.ts + M.sp) * y + "px";
       c.style.borderRadius = rad;
       row.appendChild(c);
     }
@@ -1015,15 +1017,15 @@ function buildGrid(rows, cols, menu){
   }
   el.grid.appendChild(frag);
 }
-function pos(x, y){ return "translate(" + Math.floor((M.ts + M.sp) * x) + "px," + Math.floor((M.ts + M.sp) * y) + "px)"; }
+function pos(x, y){ return "translate(" + (M.ts + M.sp) * x + "px," + (M.ts + M.sp) * y + "px)"; }
 function sizeTile(w, inner, digits){
-  var ts = Math.ceil(M.ts), rad = Math.max(1, Math.min(3, M.ts / 4)) + "px";
+  var ts = M.ts, rad = Math.max(1, Math.min(3, M.ts / 4)) + "px";
   w.style.width = w.style.height = ts + "px";
   inner.style.width = inner.style.height = ts + "px";
   inner.style.borderRadius = rad;
   inner.style.lineHeight = (M.ts * (M.mobile ? 1.17 : 1.094)) + "px";
   var r = digits >= 4 ? 0.33 : digits === 3 ? (M.mobile ? 0.43 : 0.42) : (M.mobile ? 0.6 : 0.52);
-  inner.style.fontSize = (M.ts >= 14 ? Math.floor(M.ts * r) : 0) + "px";
+  inner.style.fontSize = (M.ts >= 12 ? M.ts * r : 0) + "px";
   if(M.ts < 30){ inner.style.boxShadow = "none"; }
 }
 function buildWalls(){
