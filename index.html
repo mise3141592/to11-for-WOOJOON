@@ -1117,7 +1117,7 @@ function actuate(){
     el.best.textContent = b ? b : "--";
     el.best.className = "best-container" + (level && b && b === LV[level].cut[0] ? " perfect" : "");
     el.moves.textContent = movesTaken;
-    el.next.className = "next-button" + (level && beaten(level) ? "" : " locked");
+    el.next.className = "next-button" + (level && level < NLV ? "" : " locked");
     if(won || over) showMessage();
   });
 }
@@ -1192,8 +1192,8 @@ function showMenu(){
 function restart(){ if(level) startLevel(level); }
 function nextLevel(force){
   if(!level) return;
-  if(!force && !beaten(level)) return;
-  if(level >= NLV) showMenu(); else startLevel(level + 1);
+  if(level >= NLV){ if(force) showMenu(); return; }   // Next is disabled on the last puzzle
+  startLevel(level + 1);
 }
 function doMove(d){
   if(!core || won || over) return;
