@@ -859,6 +859,12 @@ a { -webkit-tap-highlight-color: rgba(0,0,0,0); }
 .medal-numbers .small-medal{width:auto;min-width:30px;padding:0 6px;border-radius:15px;box-sizing:border-box;margin-right:4px;height:30px}
 @media screen and (max-width:520px){.medal-numbers .small-medal{min-width:25px;height:25px;line-height:27px;font-size:14px;padding:0 5px;border-radius:13px}}
 
+body.compact{margin:14px 0}
+body.compact .heading,body.compact .above-game{zoom:.62}
+body.compact .game-container{margin-top:10px}
+body.compact .medal-container{margin-top:10px}
+body.compact .game-explanation{margin-top:16px}
+
   </style>
 </head>
 <body>
@@ -984,17 +990,25 @@ function beaten(k){ return medalOfBest(k) > 0; }
 
 /* ---------- layout ---------- */
 function metrics(rows, cols){
-  var vw = window.innerWidth, mobile = vw <= 520;
-  var F = cols <= 8 ? (mobile ? 280 : 500) : (cols <= 16 ? 640 : 960);
-  F = Math.min(F, vw - (mobile ? 40 : 24));
-  var base = mobile ? 10 : 15;
-  var sp = Math.max(1, Math.min(base, Math.round(F / (cols * 6.5))));
-  var ts = (F - sp * (cols + 1)) / cols;
-  if(cols > 16){ ts = 24; sp = 2; F = cols * ts + (cols + 1) * sp; }   // big boards keep legible tiles; the page scrolls
-  var H = rows * ts + (rows + 1) * sp;
+  var vw = window.innerWidth, vh = window.innerHeight, mobile = vw <= 520, F, sp, ts, H;
+  if(cols <= 8){
+    F = mobile ? 280 : 500; F = Math.min(F, vw - (mobile ? 40 : 24));
+    var base = mobile ? 10 : 15;
+    sp = Math.max(1, Math.min(base, Math.round(F / (cols * 6.5))));
+    ts = (F - sp * (cols + 1)) / cols;
+  } else {
+    // big boards: fit the whole board in the window (compact header), like a "fit to screen" view
+    var top = el.gameC.getBoundingClientRect().top + (window.pageYOffset || 0);
+    var avail = Math.min(vw - 24, vh - top - 80);
+    F = Math.max(Math.min(avail, 1100), Math.min(360, vw - 24));
+    sp = F / cols >= 40 ? 3 : (F / cols >= 20 ? 2 : 1);
+    ts = (F - sp * (cols + 1)) / cols;
+  }
+  H = rows * ts + (rows + 1) * sp;
   return { rows:rows, cols:cols, F:F, sp:sp, ts:ts, H:H, mobile:mobile };
 }
 function buildGrid(rows, cols, menu){
+  document.body.classList.toggle("compact", cols > 8 && !menu);
   M = metrics(rows, cols);
   el.container.style.width = M.F + "px";
   el.gameC.style.width = M.F + "px"; el.gameC.style.height = M.H + "px";
@@ -1023,10 +1037,15 @@ function sizeTile(w, inner, digits){
   w.style.width = w.style.height = ts + "px";
   inner.style.width = inner.style.height = ts + "px";
   inner.style.borderRadius = rad;
-  inner.style.lineHeight = (M.ts * (M.mobile ? 1.17 : 1.094)) + "px";
-  var r = digits >= 4 ? 0.33 : digits === 3 ? (M.mobile ? 0.43 : 0.42) : (M.mobile ? 0.6 : 0.52);
-  inner.style.fontSize = (M.ts >= 12 ? M.ts * r : 0) + "px";
-  if(M.ts < 30){ inner.style.boxShadow = "none"; }
+  var k = Math.max(0, Math.min(1, (40 - ts) / 30));            // 0 = big tile, 1 = tiny tile
+  var big = digits >= 4 ? 0.33 : digits === 3 ? (M.mobile ? 0.43 : 0.42) : (M.mobile ? 0.6 : 0.52);
+  var small = digits >= 4 ? 0.5 : digits === 3 ? 0.6 : 0.8;
+  var r = big + (small - big) * k;
+  var lh = M.ts * ((M.mobile ? 1.17 : 1.094) + (1 - (M.mobile ? 1.17 : 1.094)) * k);
+  inner.style.lineHeight = lh + "px";
+  inner.style.fontSize = (M.ts >= 7 ? M.ts * r : 0) + "px";
+  if(digits >= 3 && ts < 20) inner.style.letterSpacing = "-0.06em";
+  if(ts < 30) inner.style.boxShadow = "none";
 }
 function buildWalls(){
   var frag = document.createDocumentFragment();
