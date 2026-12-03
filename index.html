@@ -955,6 +955,11 @@ body.blk-dragging{cursor:grabbing}
 body.fast .tile{transition:none}
 body.fast .tile-new,body.fast .tile-merged{animation:none}
 @media (max-width:999px){ .cp-edit{min-height:380px} .py-box,.blk-box{min-height:380px} }
+.game-container .game-message a.export-button{display:none;background:#59a869}
+.game-container .game-message.game-won a.export-button{display:inline-block}
+.code-panel{flex:1 1 460px;width:auto;min-width:440px}
+body.coding .layout{padding-right:12px}
+@media (max-width:999px){ .code-panel{flex:0 0 auto;width:100%;max-width:none;min-width:0} }
 
   </style>
 </head>
@@ -986,6 +991,7 @@ body.fast .tile-new,body.fast .tile-merged{animation:none}
         <p></p>
         <div class="lower">
           <a class="keep-playing-button">Next Game</a>
+          <a class="export-button">To Code</a>
           <a class="retry-button">Try again</a>
         </div>
       </div>
@@ -1706,9 +1712,6 @@ function textToTree(text){
       if(st.kids.length && (m = /^for\s+([A-Za-z_]\w*)\s+in\s+range\(\s*(\d+)\s*\)\s*:\s*(#.*)?$/.exec(t))){
         tree.push({ t:"rep", v:m[1], n:parseInt(m[2], 10), body:conv(subStmts(st.kids), false) }); return;
       }
-      if(st.kids.length && (m = /^if\s+n\s*==\s*(\d+)\s*:\s*(#.*)?$/.exec(t))){
-        tree.push({ t:"if", k:parseInt(m[1], 10), body:conv(subStmts(st.kids), false) }); return;
-      }
       tree.push({ t:"raw", text:rawText(st) });
     });
     return tree;
@@ -1938,7 +1941,7 @@ function clearMessage(){
 /* ---------- game flow ---------- */
 function startLevel(k){
   level = k; won = over = false; movesTaken = 0; undoStack = []; moveLog = [];
-  stopPlay(); clearSession(); clearMessage();
+  stopPlay(); clearSession(); clearMessage(); loadCode(k);
   var b = LV[k].board;
   core = new Core(b);
   buildGrid(core.rows, core.cols, false);
@@ -2059,8 +2062,8 @@ try{
 }catch(e){ go(); }
 
 /* ================= coding panel: python editor + block editor + runner ================= */
-var DEFAULT_CODE = "from to11 import *\nn = int(input())\nset_board(n)\n\nif n == 1:\n    left()\n    down()\n    left()\n    down()\n    down()\n";
-var codeText = sget("to11code") || DEFAULT_CODE;
+var DEFAULT_CODE = "from to11 import *\nn = int(input())\nset_board(n)\n\n";
+var codeText = DEFAULT_CODE, codeLevel = 0;
 var codeMode = sget("to11mode") === "blk" ? "blk" : "py";
 var blockTree = [];
 var panelOpen = false;
@@ -2075,7 +2078,7 @@ var cp = {};
 /* ---------- panel open / close ---------- */
 function areaWidth(){
   var vw = window.innerWidth;
-  return (panelOpen && vw >= 1000) ? vw - 484 : vw;
+  return (panelOpen && vw >= 1000) ? Math.min(vw - 484, Math.round(vw * 0.58)) : vw;
 }
 function relayout(){
   if(level && core){ buildGrid(core.rows, core.cols, false); buildWalls(); actuate(true); }
@@ -2100,7 +2103,7 @@ function setHL(line){
   cp.pyHl.style.display = "block"; cp.pyHl.style.top = (top - ta.scrollTop) + "px";
 }
 cp.pyArea.addEventListener("scroll", function(){ if(cp.pyHl.style.display === "block" && session && session.cur > 0) setHL(session.lines[session.cur - 1]); });
-cp.pyArea.addEventListener("input", function(){ codeText = cp.pyArea.value; sset("to11code", codeText); setHL(0); });
+cp.pyArea.addEventListener("input", function(){ codeText = cp.pyArea.value; if(codeLevel) sset("to11code_" + codeLevel, codeText); setHL(0); });
 cp.pyArea.addEventListener("keydown", function(e){
   var ta = cp.pyArea, s = ta.selectionStart, t = ta.selectionEnd, v = ta.value;
   if(e.key === "Tab" && !e.ctrlKey && !e.altKey){
@@ -2122,7 +2125,7 @@ cp.pyArea.addEventListener("keydown", function(e){
 /* ---------- mode switch (python <-> blocks) ---------- */
 function currentSource(){ return codeMode === "py" ? cp.pyArea.value : treeToText(blockTree); }
 function applyMode(m){
-  codeMode = m; sset("to11mode", m); sset("to11code", codeText);
+  codeMode = m; sset("to11mode", m); saveCode();
   cp.pyBox.style.display = m === "py" ? "block" : "none";
   cp.blkBox.style.display = m === "blk" ? "flex" : "none";
   cp.tabPy.classList.toggle("on", m === "py"); cp.tabBlk.classList.toggle("on", m === "blk");
@@ -2145,7 +2148,7 @@ var slots = [], elMap = new Map(), dragState = null;
 function newNode(type){
   if(type[0] === "m") return { t:"m", d:parseInt(type[1], 10) };
   if(type === "rep") return { t:"rep", n:2, body:[] };
-  return { t:"if", k:level || 1, body:[] };
+  return { t:"rep", n:2, body:[] };
 }
 function renderBlocks(){
   slots = []; elMap = new Map();
@@ -2201,7 +2204,7 @@ function renderNode(nd, list, depth, track){
 }
 /* palette */
 (function(){
-  var items = [["m0", "↑ 위로 이동"], ["m1", "→ 오른쪽으로 이동"], ["m2", "↓ 아래로 이동"], ["m3", "← 왼쪽으로 이동"], ["rep", "[n] 번 반복하기"], ["if", "퍼즐 번호 n이 [k]이면"]];
+  var items = [["m0", "↑ 위로 이동"], ["m1", "→ 오른쪽으로 이동"], ["m2", "↓ 아래로 이동"], ["m3", "← 왼쪽으로 이동"], ["rep", "[n] 번 반복하기"]];
   items.forEach(function(it){
     var b = document.createElement("div"); b.className = "pal-item " + (it[0][0] === "m" ? "pal-m" : "pal-c"); b.dataset.type = it[0]; b.textContent = it[1];
     cp.blkPal.appendChild(b);
@@ -2307,6 +2310,7 @@ function runCode(){
     return;
   }
   var dirs = res.moves.map(function(m){ return m.d; }), lines = res.moves.map(function(m){ return m.line; });
+  saveCode();
   startLevel(level);
   var sim = simulate(dirs, level);
   session = { dirs:dirs, lines:lines, eff:sim.eff, status:sim.status, failAt:sim.failAt, cps:sim.cps, cur:0 };
@@ -2392,10 +2396,36 @@ cp.stepChk.addEventListener("change", function(){ if(cp.stepChk.checked) stopPla
 document.querySelector(".back-button").addEventListener("click", function(e){ e.preventDefault(); undo(); });
 
 /* ---------- init ---------- */
+function saveCode(){ if(!codeLevel) return; codeText = currentSource(); sset("to11code_" + codeLevel, codeText); }
+function loadCode(k){
+  if(k === codeLevel) return;
+  saveCode();
+  codeLevel = k; codeText = (k && sget("to11code_" + k)) || DEFAULT_CODE;
+  cp.pyArea.value = codeText; blockTree = textToTree(codeText);
+  if(codeMode === "blk") renderBlocks();
+  setHL(0);
+}
 function initCode(){
+  codeLevel = level || 0; codeText = (codeLevel && sget("to11code_" + codeLevel)) || DEFAULT_CODE;
   cp.pyArea.value = codeText; blockTree = textToTree(codeText);
   clearSession(); applyMode(codeMode);
 }
+window.addEventListener("pagehide", saveCode);
+document.addEventListener("visibilitychange", saveCode);
+
+/* export current play record (win screen) to code */
+function exportToCode(){
+  var dirs = session ? session.dirs.slice(0, movesTaken) : moveLog.slice();
+  var NAMES = ["up", "right", "down", "left"];
+  var src = DEFAULT_CODE + dirs.map(function(d){ return NAMES[d] + "()"; }).join("\n") + "\n";
+  if(!panelOpen) setPanel(true);
+  stopPlay(); clearSession();
+  codeText = src; cp.pyArea.value = src; blockTree = textToTree(src);
+  if(level) sset("to11code_" + level, src);
+  if(codeMode === "blk") renderBlocks();
+  say("ok", "플레이 기록 " + dirs.length + "수를 코드로 옮겼습니다.");
+}
+document.querySelector(".export-button").addEventListener("click", function(e){ e.preventDefault(); exportToCode(); });
 
 document.getElementById('moveLog').addEventListener('click', function(e){
   var t = e.target; if(!t.classList || !t.classList.contains('ml')) return;
