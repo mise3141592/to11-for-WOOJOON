@@ -960,6 +960,12 @@ body.fast .tile-new,body.fast .tile-merged{animation:none}
 .code-panel{flex:1 1 460px;width:auto;min-width:440px}
 body.coding .layout{padding-right:12px}
 @media (max-width:999px){ .code-panel{flex:0 0 auto;width:100%;max-width:none;min-width:0} }
+body.inmenu .above-game.tools{display:none}
+@media (min-width:1000px){
+  body.coding .layout{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+  body.coding .layout>.container{justify-self:center;margin:0}
+  body.coding .code-panel{flex:none;width:auto;min-width:0;margin:0 12px 0 0}
+}
 
   </style>
 </head>
@@ -1940,6 +1946,7 @@ function clearMessage(){
 
 /* ---------- game flow ---------- */
 function startLevel(k){
+  document.body.classList.remove("inmenu");
   level = k; won = over = false; movesTaken = 0; undoStack = []; moveLog = [];
   stopPlay(); clearSession(); clearMessage(); loadCode(k);
   var b = LV[k].board;
@@ -1953,6 +1960,8 @@ function startLevel(k){
   actuate();
 }
 function showMenu(){
+  if(panelOpen){ panelOpen = false; stopPlay(); document.body.classList.remove("coding"); $(".code-button").classList.remove("on"); }
+  document.body.classList.add("inmenu");
   level = null; core = null; won = over = false; movesTaken = 0; undoStack = []; moveLog = [];
   stopPlay(); clearSession(); clearMessage();
   buildGrid(MENU_ROWS, MENU_COLS, true);
@@ -2078,14 +2087,14 @@ var cp = {};
 /* ---------- panel open / close ---------- */
 function areaWidth(){
   var vw = window.innerWidth;
-  return (panelOpen && vw >= 1000) ? Math.min(vw - 484, Math.round(vw * 0.58)) : vw;
+  return (panelOpen && vw >= 1000) ? Math.floor(vw / 2) - 24 : vw;
 }
 function relayout(){
   if(level && core){ buildGrid(core.rows, core.cols, false); buildWalls(); actuate(true); }
   else showMenu();
 }
 function setPanel(open){
-  if(open === panelOpen) return;
+  if(open === panelOpen || (open && !level)) return;
   panelOpen = open;
   document.body.classList.toggle("coding", open);
   $(".code-button").classList.toggle("on", open);
