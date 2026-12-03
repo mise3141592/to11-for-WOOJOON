@@ -966,6 +966,8 @@ body.inmenu .above-game.tools{display:none}
   body.coding .layout>.container{justify-self:center;margin:0}
   body.coding .code-panel{flex:none;width:auto;min-width:0;margin:0 12px 0 0}
 }
+.blk-fixed>.blk-head{cursor:default}
+.fixk{background:#fff;color:#a86b00;border-radius:10px;padding:2px 12px;font-weight:bold}
 
   </style>
 </head>
@@ -1718,6 +1720,9 @@ function textToTree(text){
       if(st.kids.length && (m = /^for\s+([A-Za-z_]\w*)\s+in\s+range\(\s*(\d+)\s*\)\s*:\s*(#.*)?$/.exec(t))){
         tree.push({ t:"rep", v:m[1], n:parseInt(m[2], 10), body:conv(subStmts(st.kids), false) }); return;
       }
+      if(st.kids.length && (m = /^if\s+n\s*==\s*(\d+)\s*:\s*(#.*)?$/.exec(t))){
+        tree.push({ t:"if", k:parseInt(m[1], 10), body:conv(subStmts(st.kids), false) }); return;
+      }
       tree.push({ t:"raw", text:rawText(st) });
     });
     return tree;
@@ -2132,7 +2137,40 @@ cp.pyArea.addEventListener("keydown", function(e){
 });
 
 /* ---------- mode switch (python <-> blocks) ---------- */
-function currentSource(){ return codeMode === "py" ? cp.pyArea.value : treeToText(blockTree); }
+/* block editor edits only the body of the fixed "if n == <this puzzle>" block */
+function bodyFromText(text){
+  var lv = codeLevel || level, out = [];
+  textToTree(text).forEach(function(nd){
+    if(nd.t === "if" && nd.k === lv) out = out.concat(nd.body);
+    else if(nd.t === "if"){
+      var t = treeToText([nd]).split("\n").slice(HEADER.length + 1).join("\n").replace(/\n+$/, "");
+      out.push({ t:"raw", text:t });
+    } else out.push(nd);
+  });
+  return out.filter(function(nd){ return !(nd.t === "raw" && nd.text.trim() === "pass"); });
+}
+function bodyToText(body){ return treeToText([{ t:"if", k:codeLevel || level || 1, body:body }]); }
+/* compress repeated parts of a move list into repeat blocks */
+function compressMoves(seq){
+  var out = [], i = 0, n = seq.length, MAXP = 80;
+  while(i < n){
+    var bp = 0, br = 0, bs = 0;
+    for(var p = 1; p <= MAXP && i + 2 * p <= n; p++){
+      var r = 1;
+      while(i + (r + 1) * p <= n){
+        var ok = true;
+        for(var j = 0; j < p; j++) if(seq[i + j] !== seq[i + r * p + j]){ ok = false; break; }
+        if(!ok) break; r++;
+      }
+      var s = (r - 1) * p - 1;
+      if(r >= 2 && s > bs){ bs = s; bp = p; br = r; }
+    }
+    if(bs > 0){ out.push({ t:"rep", n:br, body:compressMoves(seq.slice(i, i + bp)) }); i += bp * br; }
+    else { out.push({ t:"m", d:seq[i] }); i++; }
+  }
+  return out;
+}
+function currentSource(){ return codeMode === "py" ? cp.pyArea.value : bodyToText(blockTree); }
 function applyMode(m){
   codeMode = m; sset("to11mode", m); saveCode();
   cp.pyBox.style.display = m === "py" ? "block" : "none";
@@ -2143,8 +2181,8 @@ function applyMode(m){
 }
 function setMode(m){
   if(m === codeMode) return;
-  if(codeMode === "py" && m === "blk"){ codeText = cp.pyArea.value; blockTree = textToTree(codeText); }
-  else if(codeMode === "blk" && m === "py"){ codeText = treeToText(blockTree); cp.pyArea.value = codeText; }
+  if(codeMode === "py" && m === "blk"){ codeText = cp.pyArea.value; blockTree = bodyFromText(codeText); }
+  else if(codeMode === "blk" && m === "py"){ codeText = bodyToText(blockTree); cp.pyArea.value = codeText; }
   applyMode(m);
 }
 cp.tabPy.onclick = function(){ setMode("py"); };
@@ -2162,11 +2200,18 @@ function newNode(type){
 function renderBlocks(){
   slots = []; elMap = new Map();
   cp.blkWs.innerHTML = "";
+  var root = document.createElement("div"); root.className = "blk blk-c blk-if blk-fixed";
+  var hd = document.createElement("div"); hd.className = "blk-head";
+  hd.innerHTML = '<span>퍼즐 번호 n이</span><span class="fixk">' + (codeLevel || level || 1) + '</span><span>이면</span>';
+  root.appendChild(hd);
+  var bd = document.createElement("div"); bd.className = "blk-body"; root.appendChild(bd);
+  var ft = document.createElement("div"); ft.className = "blk-foot"; root.appendChild(ft);
+  cp.blkWs.appendChild(root);
   if(!blockTree.length){
-    var h = document.createElement("div"); h.className = "blk-hint"; h.textContent = "← 왼쪽 블록을 이곳으로 끌어다 놓으세요 (블록을 클릭해도 맨 아래에 추가됩니다)";
-    cp.blkWs.appendChild(h);
+    var h = document.createElement("div"); h.className = "blk-hint"; h.textContent = "← 왼쪽 블록을 이곳으로 끌어다 놓으세요";
+    bd.appendChild(h);
   }
-  renderList(blockTree, cp.blkWs, 0, true);
+  renderList(blockTree, bd, 1, true);
 }
 function renderList(list, parent, depth, track){
   var wrap = document.createElement("div"); wrap.className = "blk-list";
@@ -2410,13 +2455,13 @@ function loadCode(k){
   if(k === codeLevel) return;
   saveCode();
   codeLevel = k; codeText = (k && sget("to11code_" + k)) || DEFAULT_CODE;
-  cp.pyArea.value = codeText; blockTree = textToTree(codeText);
+  cp.pyArea.value = codeText; blockTree = bodyFromText(codeText);
   if(codeMode === "blk") renderBlocks();
   setHL(0);
 }
 function initCode(){
   codeLevel = level || 0; codeText = (codeLevel && sget("to11code_" + codeLevel)) || DEFAULT_CODE;
-  cp.pyArea.value = codeText; blockTree = textToTree(codeText);
+  cp.pyArea.value = codeText; blockTree = bodyFromText(codeText);
   clearSession(); applyMode(codeMode);
 }
 window.addEventListener("pagehide", saveCode);
@@ -2425,14 +2470,13 @@ document.addEventListener("visibilitychange", saveCode);
 /* export current play record (win screen) to code */
 function exportToCode(){
   var dirs = session ? session.dirs.slice(0, movesTaken) : moveLog.slice();
-  var NAMES = ["up", "right", "down", "left"];
-  var src = DEFAULT_CODE + dirs.map(function(d){ return NAMES[d] + "()"; }).join("\n") + "\n";
+  var body = compressMoves(dirs), src = bodyToText(body);
   if(!panelOpen) setPanel(true);
   stopPlay(); clearSession();
-  codeText = src; cp.pyArea.value = src; blockTree = textToTree(src);
+  codeText = src; cp.pyArea.value = src; blockTree = body;
   if(level) sset("to11code_" + level, src);
   if(codeMode === "blk") renderBlocks();
-  say("ok", "플레이 기록 " + dirs.length + "수를 코드로 옮겼습니다.");
+  say("ok", "플레이 기록 " + dirs.length + "수를 코드로 옮겼습니다. (반복되는 부분은 반복 블록으로 묶었습니다)");
 }
 document.querySelector(".export-button").addEventListener("click", function(e){ e.preventDefault(); exportToCode(); });
 
