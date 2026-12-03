@@ -867,10 +867,99 @@ body.compact .game-explanation{margin-top:16px}
 
 .tile{transition-property:left,top;left:0;top:0}
 .tile-inner{overflow:visible;white-space:nowrap}
+/* ===== layout with the coding panel ===== */
+.layout{display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:0 12px;box-sizing:border-box}
+.layout>.container{flex:0 0 auto;margin:0}
+body.coding .layout{justify-content:flex-start}
+.code-panel{display:none;flex:0 0 460px;width:460px;box-sizing:border-box;background:#efe9de;border-radius:8px;padding:10px;color:#554b43;font-size:14px;position:sticky;top:10px;height:calc(100vh - 100px);min-height:520px;top:10px;flex-direction:column;gap:8px}
+body.coding .code-panel{display:flex}
+@media (max-width:999px){
+  body.coding .layout{flex-direction:column;align-items:center}
+  .code-panel{flex:0 0 auto;width:100%;max-width:640px;position:static;height:auto;min-height:0}
+  .cp-edit{min-height:360px}
+}
+.above-game.tools{margin-top:8px}
+.back-button,.code-button{display:block;float:right;background:#8f7a66;border-radius:3px;padding:0 20px;text-decoration:none;color:#f9f6f2;height:40px;line-height:42px;text-align:center;font-weight:bold;cursor:pointer;margin-left:4px;user-select:none}
+.back-button.locked{opacity:.25;cursor:default}
+.code-button.on{background:#f67c5f}
+body.coding .back-button{display:none}
+@media screen and (max-width:520px){.back-button,.code-button{width:20%;padding:0;box-sizing:border-box;margin-top:2px}}
+/* move log (manual play) */
+.move-log{margin-top:14px;color:#776e65}
+body.coding .move-log{display:none}
+.ml-head{font-size:14px;margin-bottom:6px}
+.ml-head span{font-size:12px;color:#a49a8f}
+.ml-body{display:flex;flex-wrap:wrap;gap:2px;max-height:132px;overflow:auto;padding:2px}
+.ml-body em{color:#a49a8f;font-size:13px}
+.ml{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:3px;font-style:normal;font-size:14px;font-weight:bold;color:#f9f6f2;cursor:pointer}
+.ml.d0{background:#8f7a66}.ml.d1{background:#b09a82}.ml.d2{background:#8f7a66}.ml.d3{background:#b09a82}
+.ml:hover{outline:2px solid #f67c5f}
+body.compact .move-log{margin-top:8px}
+/* panel parts */
+.cp-head{display:flex;align-items:center;justify-content:space-between}
+.cp-tabs{display:flex;gap:4px}
+.cp-tabs button,.cp-close,.cp-run button{border:0;border-radius:4px;background:#8f7a66;color:#f9f6f2;font:inherit;font-weight:bold;padding:6px 12px;cursor:pointer}
+.cp-tabs button{background:#cbbfae;color:#5d544c}
+.cp-tabs button.on{background:#8f7a66;color:#f9f6f2}
+.cp-close{padding:4px 10px;background:#cbbfae;color:#5d544c;font-size:16px;line-height:1}
+.cp-edit{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.py-box{position:relative;flex:1;min-height:0;background:#fffdf8;border-radius:4px;border:1px solid #d6ccbd;overflow:hidden}
+.py-box textarea{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;outline:0;background:transparent;resize:none;font:13px/20px "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;padding:8px;color:#3b342e;white-space:pre;overflow:auto;tab-size:4;z-index:1}
+.py-hl{position:absolute;left:0;right:0;height:20px;background:rgba(246,124,95,.28);display:none;z-index:0;pointer-events:none}
+.blk-box{display:none;flex:1;min-height:0;gap:8px}
+.blk-pal{flex:0 0 150px;display:flex;flex-direction:column;gap:6px;padding:6px;background:#e4dccd;border-radius:4px;overflow:auto;transition:background .15s;user-select:none;touch-action:none}
+.blk-pal.del{background:#e9b0a4}
+.blk-ws{flex:1;min-width:0;overflow:auto;background:#fffdf8;border-radius:4px;border:1px solid #d6ccbd;padding:8px;position:relative}
+.blk-hint{color:#a49a8f;font-size:13px;padding:6px 2px 10px}
+.pal-item{padding:7px 8px;border-radius:4px;color:#fff;font-size:13px;font-weight:bold;cursor:grab;touch-action:none}
+.pal-m{background:#4c97ff}.pal-c{background:#ffab19}
+.blk{position:relative;color:#fff;font-size:13px;font-weight:bold;user-select:none}
+.blk-m{background:#4c97ff;border-radius:4px;padding:7px 28px 7px 8px;box-shadow:0 2px 0 #3373cc;display:flex;align-items:center;gap:6px;cursor:grab}
+.blk-m .ic{display:inline-block;width:18px;text-align:center;font-size:15px}
+.blk-c{border-radius:4px}
+.blk-head{background:#ffab19;border-radius:4px 4px 0 0;padding:6px 28px 6px 8px;display:flex;align-items:center;gap:6px;cursor:grab;box-shadow:0 2px 0 #cf8b17;flex-wrap:wrap}
+.blk-body{border-left:14px solid #ffab19;padding:0 0 0 6px;min-height:14px}
+.blk-foot{height:12px;background:#ffab19;border-radius:0 0 4px 4px;box-shadow:0 2px 0 #cf8b17}
+.blk-if .blk-head,.blk-if .blk-foot,.blk-if .blk-body{}
+.blk .num{width:62px;border:0;border-radius:10px;padding:3px 6px;font:inherit;text-align:center;color:#444;background:#fff}
+.blk-raw{background:#d9d3c8;border-radius:4px;padding:6px 28px 6px 8px;color:#5d544c;cursor:grab}
+.raw-lab{font-size:11px;margin-bottom:3px;color:#7d746a}
+.blk-raw textarea{width:100%;box-sizing:border-box;border:0;border-radius:3px;background:#fffdf8;font:12px/16px Consolas,Menlo,monospace;color:#3b342e;resize:none;white-space:pre;overflow:hidden;padding:3px 5px}
+.blk-x{position:absolute;right:5px;top:5px;border:0;background:rgba(0,0,0,.18);color:#fff;border-radius:50%;width:18px;height:18px;line-height:16px;font-size:13px;padding:0;cursor:pointer;display:none}
+.blk:hover>.blk-x,.blk-head:hover>.blk-x{display:block}
+.blk-c>.blk-head>.blk-x{top:6px}
+.blk-slot{height:6px;border-radius:3px;transition:height .1s}
+body.blk-dragging .blk-slot{height:12px;background:rgba(0,0,0,.06)}
+body.blk-dragging .blk-slot.hot{height:20px;background:#69d06c}
+.blk-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.92;width:210px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+body.blk-dragging{cursor:grabbing}
+.cp-run{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cp-run button{padding:7px 12px}
+.cp-run button:disabled{opacity:.35;cursor:default}
+#runBtn{background:#59a869;font-size:15px}
+.cp-run select{font:inherit;font-size:13px;padding:5px;border-radius:4px;border:1px solid #cbbfae;background:#fffdf8;color:#554b43}
+.cp-run label{font-size:13px;display:flex;align-items:center;gap:4px;cursor:pointer}
+.cp-slide{display:flex;align-items:center;gap:6px}
+.cp-slide button{border:0;border-radius:4px;background:#8f7a66;color:#f9f6f2;width:30px;height:28px;font-size:13px;cursor:pointer;padding:0}
+.cp-slide button:disabled{opacity:.35;cursor:default}
+.cp-slide span{min-width:78px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#slider{flex:1;-webkit-appearance:none;appearance:none;height:16px;border-radius:8px;background:#d6ccbd;outline:0;margin:0}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:16px;border-radius:8px;background:#8f7a66;cursor:pointer;border:0}
+#slider::-moz-range-thumb{width:34px;height:16px;border-radius:8px;background:#8f7a66;cursor:pointer;border:0}
+#slider:disabled{opacity:.45}
+.cp-result{min-height:38px;padding:7px 9px;border-radius:4px;background:#e4dccd;font-size:13px;line-height:1.45}
+.cp-result.ok{background:#cfe8d2;color:#27562f}
+.cp-result.err{background:#f4d3cb;color:#7a2c1d}
+.cp-result .mut{opacity:.7}
+.cp-out{font:12px Consolas,Menlo,monospace;color:#7d746a;min-height:0;word-break:break-all}
+body.fast .tile{transition:none}
+body.fast .tile-new,body.fast .tile-merged{animation:none}
+@media (max-width:999px){ .cp-edit{min-height:380px} .py-box,.blk-box{min-height:380px} }
 
   </style>
 </head>
 <body>
+  <div class="layout">
   <div class="container">
     <div class="heading">
       <h1 class="title">to11</h1>
@@ -885,6 +974,10 @@ body.compact .game-explanation{margin-top:16px}
       <a class="restart-button">Restart</a>
       <a class="next-button locked">Next</a>
       <a class="menu-button">Menu</a>
+    </div>
+    <div class="above-game tools">
+      <a class="code-button">Code</a>
+      <a class="back-button locked">Back</a>
     </div>
 
     <div class="game-container">
@@ -905,13 +998,40 @@ body.compact .game-explanation{margin-top:16px}
       <div class="medal-numbers"></div>
       <div class="context-string"></div>
     </div>
+    <div class="move-log" id="moveLog"></div>
     <p class="game-explanation">
-      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> (or <strong>W A S D</strong>) to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong> Black squares are walls. Press <strong>R</strong> to restart, <strong>Z</strong> to undo.
+      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> (or <strong>W A S D</strong>) to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong> Black squares are walls. Press <strong>R</strong> to restart, <strong>Z</strong> to undo. Press <strong>Code</strong> to solve it with Python or blocks.
       <br/>
       <br/>
     </p>
     <hr>
     <p class="credit">Style and gameplay based on <a href="https://mcsdwvl.github.io/to11/">to11</a> by Matthew Vassilakos, which is based on <a href="http://gabrielecirulli.github.io/2048">2048</a> by Gabriele Cirulli (MIT License). Levels 1&ndash;15 are from the original game; levels 16&ndash;20 are new.</p>
+  </div>
+  <aside class="code-panel" id="codePanel">
+    <div class="cp-head">
+      <div class="cp-tabs"><button id="tabBlk" type="button">블록 코딩</button><button id="tabPy" type="button">파이썬</button></div>
+      <button class="cp-close" id="closeBtn" type="button" title="코딩 창 닫기">×</button>
+    </div>
+    <div class="cp-edit">
+      <div class="py-box" id="pyBox"><div class="py-hl" id="pyHl"></div><textarea id="pyArea" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+      <div class="blk-box" id="blkBox"><div class="blk-pal" id="blkPal"></div><div class="blk-ws" id="blkWs"></div></div>
+    </div>
+    <div class="cp-run">
+      <button id="runBtn" type="button">▶ 실행</button>
+      <button id="playBtn" type="button" disabled title="재생 / 일시정지">⏵</button>
+      <select id="speedSel" title="재생 속도"></select>
+      <label><input type="checkbox" id="stepChk"> 스텝 따라가기</label>
+    </div>
+    <div class="cp-slide">
+      <button id="firstBtn" type="button" disabled title="처음으로">⏮</button>
+      <button id="prevBtn" type="button" disabled title="한 수 뒤로">◀</button>
+      <input type="range" id="slider" min="0" max="0" value="0" disabled>
+      <button id="nextBtn" type="button" disabled title="한 수 앞으로">▶</button>
+      <span id="stepLbl">0 / 0</span>
+    </div>
+    <div class="cp-result" id="resultBox">코드를 작성하고 <b>▶ 실행</b>을 누르세요. 파이썬은 <code>from to11 import *</code> 형식의 정답 코드를 그대로 실행합니다.</div>
+    <div class="cp-out" id="outBox"></div>
+  </aside>
   </div>
   <script>
 //CORE-START
@@ -962,6 +1082,668 @@ Core.prototype.movesAvailable=function(){
 };
 //CORE-END
 
+/* ================= mini Python interpreter (subset) ================= */
+var PY = (function(){
+  function PyError(msg, line){ this.msg = msg; this.line = line || 0; }
+  var KW = { and:1, or:1, not:1, "in":1, is:1, "if":1, elif:1, "else":1, "for":1, "while":1, def:1, "return":1, "break":1, "continue":1,
+             pass:1, "import":1, from:1, as:1, global:1, True:1, False:1, None:1 };
+  var OPS3 = ["**=", "//="], OPS2 = ["==", "!=", "<=", ">=", "+=", "-=", "*=", "%=", "//", "**"];
+
+  function tokenize(src){
+    src = src.replace(/\r\n?/g, "\n").replace(/\t/g, "    ");
+    var toks = [], ind = [0], depth = 0, i = 0, n = src.length, line = 1, bol = true;
+    function push(t, v){ toks.push({ t:t, v:v, line:line }); }
+    while(i < n){
+      if(bol && depth === 0){
+        var j = i, w = 0;
+        while(j < n && src[j] === " "){ w++; j++; }
+        if(j >= n){ i = j; break; }
+        if(src[j] === "\n"){ i = j + 1; line++; continue; }
+        if(src[j] === "#"){ while(j < n && src[j] !== "\n") j++; i = j; if(i < n){ i++; line++; } continue; }
+        if(w > ind[ind.length - 1]){ ind.push(w); push("INDENT"); }
+        else {
+          while(w < ind[ind.length - 1]){ ind.pop(); push("DEDENT"); }
+          if(w !== ind[ind.length - 1]) throw new PyError("들여쓰기가 맞지 않습니다", line);
+        }
+        i = j; bol = false;
+      }
+      var c = src[i];
+      if(c === "\n"){ i++; if(depth === 0){ push("NEWLINE"); bol = true; } line++; continue; }
+      if(c === " "){ i++; continue; }
+      if(c === "#"){ while(i < n && src[i] !== "\n") i++; continue; }
+      if(c === "\\" && src[i + 1] === "\n"){ i += 2; line++; continue; }
+      var m;
+      if(/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))){
+        m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(src.slice(i, i + 40));
+        push("NUM", Number(m[0])); i += m[0].length; continue;
+      }
+      if(/[A-Za-z_]/.test(c)){
+        m = /^[A-Za-z_]\w*/.exec(src.slice(i, i + 80));
+        push(KW[m[0]] ? "KW" : "NAME", m[0]); i += m[0].length; continue;
+      }
+      if(c === '"' || c === "'"){
+        var q = c, triple = src.substr(i, 3) === q + q + q, s = "";
+        i += triple ? 3 : 1;
+        for(;;){
+          if(i >= n) throw new PyError("문자열이 닫히지 않았습니다", line);
+          var ch = src[i];
+          if(triple ? src.substr(i, 3) === q + q + q : ch === q){ i += triple ? 3 : 1; break; }
+          if(ch === "\n"){ if(!triple) throw new PyError("문자열이 닫히지 않았습니다", line); line++; }
+          if(ch === "\\"){ var e = src[i + 1]; s += ({ n:"\n", t:"\t", "\\":"\\", "'":"'", '"':'"' })[e] !== undefined ? ({ n:"\n", t:"\t", "\\":"\\", "'":"'", '"':'"' })[e] : "\\" + e; i += 2; continue; }
+          s += ch; i++;
+        }
+        push("STR", s); continue;
+      }
+      var three = src.substr(i, 3), two = src.substr(i, 2);
+      if(OPS3.indexOf(three) >= 0){ push("OP", three); i += 3; continue; }
+      if(OPS2.indexOf(two) >= 0){ push("OP", two); i += 2; continue; }
+      if("+-*/%<>=()[]{},:.;".indexOf(c) >= 0){
+        if("([{".indexOf(c) >= 0) depth++;
+        if(")]}".indexOf(c) >= 0) depth = Math.max(0, depth - 1);
+        push("OP", c); i++; continue;
+      }
+      throw new PyError("알 수 없는 문자 '" + c + "'", line);
+    }
+    if(!bol) push("NEWLINE");
+    while(ind.length > 1){ ind.pop(); push("DEDENT"); }
+    push("EOF");
+    return toks;
+  }
+
+  function parse(toks){
+    var p = 0;
+    function peek(){ return toks[p]; }
+    function nxt(){ return toks[p++]; }
+    function isOp(v){ var t = toks[p]; return t.t === "OP" && t.v === v; }
+    function isKw(v){ var t = toks[p]; return t.t === "KW" && t.v === v; }
+    function eatOp(v){ if(isOp(v)){ p++; return true; } return false; }
+    function err(m, t){ throw new PyError("문법 오류: " + m, (t || toks[p]).line); }
+    function expectOp(v){ if(!eatOp(v)) err("'" + v + "'가 필요합니다"); }
+    function expectName(){ var t = nxt(); if(t.t !== "NAME") err("이름이 필요합니다", t); return t.v; }
+
+    function program(){
+      var body = [];
+      while(peek().t !== "EOF"){ if(peek().t === "NEWLINE"){ p++; continue; } body.push(stmt()); }
+      return body;
+    }
+    function block(){
+      if(peek().t === "NEWLINE"){
+        p++;
+        if(peek().t !== "INDENT") err("들여쓰기된 블록이 필요합니다");
+        p++;
+        var body = [];
+        while(peek().t !== "DEDENT" && peek().t !== "EOF"){ if(peek().t === "NEWLINE"){ p++; continue; } body.push(stmt()); }
+        if(peek().t === "DEDENT") p++;
+        return body;
+      }
+      return [simpleLine()];
+    }
+    function stmt(){
+      var t = peek();
+      if(t.t === "INDENT") err("예상치 못한 들여쓰기", t);
+      if(t.t === "KW"){
+        if(t.v === "if") return ifStmt();
+        if(t.v === "for") return forStmt();
+        if(t.v === "while") return whileStmt();
+        if(t.v === "def") return defStmt();
+        if(t.v === "elif" || t.v === "else") err("'" + t.v + "' 앞에 if가 없습니다", t);
+      }
+      return simpleLine();
+    }
+    function ifStmt(){
+      var t = nxt(), cond = expr(); expectOp(":");
+      var node = { k:"if", cond:cond, body:block(), els:null, line:t.line };
+      if(isKw("elif")) node.els = [ifStmt()];
+      else if(isKw("else")){ nxt(); expectOp(":"); node.els = block(); }
+      return node;
+    }
+    function forStmt(){
+      var t = nxt(), names = [expectName()];
+      while(eatOp(",")) names.push(expectName());
+      if(!isKw("in")) err("'in'이 필요합니다"); nxt();
+      var it = exprList(); expectOp(":");
+      return { k:"for", names:names, iter:it, body:block(), line:t.line };
+    }
+    function whileStmt(){ var t = nxt(), c = expr(); expectOp(":"); return { k:"while", cond:c, body:block(), line:t.line }; }
+    function defStmt(){
+      var t = nxt(), name = expectName(), params = [], defs = []; expectOp("(");
+      while(!isOp(")")){
+        params.push(expectName());
+        defs.push(eatOp("=") ? expr() : null);
+        if(!eatOp(",")) break;
+      }
+      expectOp(")"); expectOp(":");
+      return { k:"def", name:name, params:params, defs:defs, body:block(), line:t.line };
+    }
+    function endStmt(){
+      if(eatOp(";")) return;
+      var t = peek();
+      if(t.t === "NEWLINE"){ p++; return; }
+      if(t.t === "EOF" || t.t === "DEDENT") return;
+      err("문장이 끝나야 합니다 ('" + (t.v === undefined ? t.t : t.v) + "')");
+    }
+    function simpleLine(){
+      var first = simple(), list = [first];
+      while(toks[p - 1] && toks[p - 1].t === "OP" && toks[p - 1].v === ";" && peek().t !== "NEWLINE" && peek().t !== "EOF") list.push(simple());
+      return list.length === 1 ? first : { k:"seq", body:list, line:first.line };
+    }
+    function simple(){
+      var t = peek(), line = t.line;
+      if(t.t === "KW"){
+        if(t.v === "pass"){ nxt(); endStmt(); return { k:"pass", line:line }; }
+        if(t.v === "break"){ nxt(); endStmt(); return { k:"break", line:line }; }
+        if(t.v === "continue"){ nxt(); endStmt(); return { k:"continue", line:line }; }
+        if(t.v === "return"){ nxt(); var v = null; if(peek().t !== "NEWLINE" && peek().t !== "EOF" && !isOp(";")) v = exprList(); endStmt(); return { k:"return", v:v, line:line }; }
+        if(t.v === "global"){ nxt(); var gs = [expectName()]; while(eatOp(",")) gs.push(expectName()); endStmt(); return { k:"global", names:gs, line:line }; }
+        if(t.v === "import"){
+          nxt(); var names = [];
+          do{ var nm = expectName(); while(eatOp(".")) nm += "." + expectName(); var al = null; if(isKw("as")){ nxt(); al = expectName(); } names.push([nm, al]); }while(eatOp(","));
+          endStmt(); return { k:"import", names:names, line:line };
+        }
+        if(t.v === "from"){
+          nxt(); var mod = expectName(); while(eatOp(".")) mod += "." + expectName();
+          if(!isKw("import")) err("'import'가 필요합니다"); nxt();
+          var ns = [];
+          if(eatOp("*")) ns = "*";
+          else { do{ var a = expectName(), b = null; if(isKw("as")){ nxt(); b = expectName(); } ns.push([a, b]); }while(eatOp(",")); }
+          endStmt(); return { k:"from", mod:mod, names:ns, line:line };
+        }
+      }
+      var e = exprList();
+      var AUG = ["+=", "-=", "*=", "//=", "%=", "**="];
+      if(peek().t === "OP" && AUG.indexOf(peek().v) >= 0){
+        var op = nxt().v.slice(0, -1), val = exprList(); endStmt();
+        return { k:"aug", target:e, op:op, v:val, line:line };
+      }
+      if(isOp("=")){
+        var targets = [e], value;
+        while(eatOp("=")){ value = exprList(); targets.push(value); }
+        targets.pop(); endStmt();
+        return { k:"assign", targets:targets, v:value, line:line };
+      }
+      endStmt();
+      return { k:"expr", e:e, line:line };
+    }
+    function endOfExpr(){
+      var t = peek();
+      return t.t === "NEWLINE" || t.t === "EOF" || (t.t === "OP" && (t.v === "=" || t.v === ")" || t.v === "]" || t.v === ":" || t.v === ";" || /=$/.test(t.v) && t.v !== "==" && t.v !== "!=" && t.v !== "<=" && t.v !== ">="));
+    }
+    function exprList(){
+      var line = peek().line, first = expr();
+      if(!isOp(",")) return first;
+      var items = [first];
+      while(eatOp(",")){ if(endOfExpr()) break; items.push(expr()); }
+      return { k:"tuple", items:items, line:line };
+    }
+    function expr(){
+      var e = orExpr();
+      if(isKw("if")){
+        nxt(); var c = orExpr(); if(!isKw("else")) err("'else'가 필요합니다"); nxt();
+        return { k:"cond", c:c, a:e, b:expr(), line:e.line };
+      }
+      return e;
+    }
+    function orExpr(){ var e = andExpr(); while(isKw("or")){ var l = nxt().line; e = { k:"or", a:e, b:andExpr(), line:l }; } return e; }
+    function andExpr(){ var e = notExpr(); while(isKw("and")){ var l = nxt().line; e = { k:"and", a:e, b:notExpr(), line:l }; } return e; }
+    function notExpr(){ if(isKw("not")){ var l = nxt().line; return { k:"not", a:notExpr(), line:l }; } return comparison(); }
+    function comparison(){
+      var left = arith(), ops = [], rights = [];
+      for(;;){
+        var t = peek(), op = null;
+        if(t.t === "OP" && ["==", "!=", "<", ">", "<=", ">="].indexOf(t.v) >= 0){ op = t.v; nxt(); }
+        else if(t.t === "KW" && t.v === "in"){ op = "in"; nxt(); }
+        else if(t.t === "KW" && t.v === "not" && toks[p + 1].t === "KW" && toks[p + 1].v === "in"){ op = "not in"; p += 2; }
+        else if(t.t === "KW" && t.v === "is"){ nxt(); if(isKw("not")){ nxt(); op = "is not"; } else op = "is"; }
+        if(!op) break;
+        ops.push(op); rights.push(arith());
+      }
+      return ops.length ? { k:"cmp", left:left, ops:ops, rights:rights, line:left.line } : left;
+    }
+    function arith(){
+      var e = term();
+      while(isOp("+") || isOp("-")){ var t = nxt(); e = { k:"bin", op:t.v, a:e, b:term(), line:t.line }; }
+      return e;
+    }
+    function term(){
+      var e = factor();
+      while(isOp("*") || isOp("/") || isOp("//") || isOp("%")){ var t = nxt(); e = { k:"bin", op:t.v, a:e, b:factor(), line:t.line }; }
+      return e;
+    }
+    function factor(){
+      if(isOp("-") || isOp("+")){ var t = nxt(); return { k:"un", op:t.v, a:factor(), line:t.line }; }
+      return power();
+    }
+    function power(){
+      var e = postfix();
+      if(isOp("**")){ var t = nxt(); return { k:"bin", op:"**", a:e, b:factor(), line:t.line }; }
+      return e;
+    }
+    function postfix(){
+      var e = atom();
+      for(;;){
+        var t = peek();
+        if(isOp("(")){
+          nxt(); var args = [];
+          while(!isOp(")")){ args.push(expr()); if(!eatOp(",")) break; }
+          expectOp(")"); e = { k:"call", f:e, args:args, line:t.line };
+        } else if(isOp("[")){
+          nxt(); var lo = null, hi = null, isSlice = false;
+          if(!isOp(":")) lo = expr();
+          if(eatOp(":")){ isSlice = true; if(!isOp("]")) hi = expr(); }
+          expectOp("]");
+          e = isSlice ? { k:"slice", a:e, lo:lo, hi:hi, line:t.line } : { k:"index", a:e, i:lo, line:t.line };
+        } else if(isOp(".")){
+          nxt(); e = { k:"attr", a:e, name:expectName(), line:t.line };
+        } else break;
+      }
+      return e;
+    }
+    function atom(){
+      var t = nxt();
+      if(t.t === "NUM") return { k:"num", v:t.v, line:t.line };
+      if(t.t === "STR"){ var s = t.v; while(peek().t === "STR") s += nxt().v; return { k:"str", v:s, line:t.line }; }
+      if(t.t === "NAME") return { k:"name", v:t.v, line:t.line };
+      if(t.t === "KW" && t.v === "True") return { k:"const", v:true, line:t.line };
+      if(t.t === "KW" && t.v === "False") return { k:"const", v:false, line:t.line };
+      if(t.t === "KW" && t.v === "None") return { k:"const", v:null, line:t.line };
+      if(t.t === "OP" && t.v === "("){
+        if(eatOp(")")) return { k:"tuple", items:[], line:t.line };
+        var e = exprList(); expectOp(")"); return e;
+      }
+      if(t.t === "OP" && t.v === "["){
+        var items = [];
+        while(!isOp("]")){ items.push(expr()); if(!eatOp(",")) break; }
+        expectOp("]"); return { k:"list", items:items, line:t.line };
+      }
+      err("식이 필요합니다 ('" + (t.v === undefined ? t.t : t.v) + "')", t);
+    }
+    return program();
+  }
+
+  /* ---------- evaluator ---------- */
+  var DIRS = { up:0, right:1, down:2, left:3 };
+  function run(src, level, opts){
+    var moves = [], out = [], G = Object.create(null), steps = 0, curLine = 0, STEP_MAX = 4000000;
+    var cap = opts.cap, truncated = false;
+    function fail(msg, line){ throw new PyError(msg, line === undefined ? curLine : line); }
+    function tick(){ if(++steps > STEP_MAX) fail("실행 시간이 너무 깁니다 (무한 반복이 아닌지 확인하세요)"); }
+    function emit(d){ moves.push({ d:d, line:curLine }); if(moves.length > cap){ truncated = true; throw "TRUNC"; } }
+    var to11 = {
+      up:function(){ emit(0); return null; }, right:function(){ emit(1); return null; },
+      down:function(){ emit(2); return null; }, left:function(){ emit(3); return null; },
+      set_board:function(k){
+        if(typeof k !== "number") fail("set_board()에는 정수가 필요합니다");
+        if(k !== level) fail("set_board(" + k + "): 현재 퍼즐은 " + level + "번입니다");
+        return null;
+      }
+    };
+    var B = {
+      range:function(a, b, s){
+        if(b === undefined){ b = a; a = 0; } if(s === undefined) s = 1;
+        [a, b, s].forEach(function(x){ if(typeof x !== "number" || Math.floor(x) !== x) fail("range()에는 정수가 필요합니다"); });
+        if(s === 0) fail("range()의 step은 0일 수 없습니다");
+        return { rng:true, a:a, b:b, s:s };
+      },
+      len:function(x){ if(x && x.rng) return rlen(x); if(typeof x === "string" || Array.isArray(x)) return x.length; return fail("len()을 쓸 수 없는 값입니다"); },
+      int:function(x){
+        if(x === undefined) return 0;
+        if(typeof x === "string"){ if(!/^\s*[+-]?\d+\s*$/.test(x)) fail("int()로 바꿀 수 없는 문자열: '" + x + "'"); return parseInt(x, 10); }
+        if(typeof x === "boolean") return x ? 1 : 0;
+        if(typeof x === "number") return Math.trunc(x);
+        return fail("int()로 바꿀 수 없는 값입니다");
+      },
+      float:function(x){ return Number(x); },
+      str:function(x){ return x === undefined ? "" : show(x); },
+      bool:function(x){ return truth(x); },
+      abs:function(x){ return Math.abs(x); },
+      min:function(){ var a = arguments.length === 1 ? toArr(arguments[0]) : [].slice.call(arguments); if(!a.length) fail("min()에 값이 없습니다"); return a.reduce(function(m, v){ return cmpv(v, m) < 0 ? v : m; }); },
+      max:function(){ var a = arguments.length === 1 ? toArr(arguments[0]) : [].slice.call(arguments); if(!a.length) fail("max()에 값이 없습니다"); return a.reduce(function(m, v){ return cmpv(v, m) > 0 ? v : m; }); },
+      sum:function(x){ return toArr(x).reduce(function(s, v){ return s + Number(v); }, 0); },
+      list:function(x){ return x === undefined ? [] : toArr(x).slice(); },
+      tuple:function(x){ return x === undefined ? [] : toArr(x).slice(); },
+      sorted:function(x){ return toArr(x).slice().sort(cmpv); },
+      reversed:function(x){ return toArr(x).slice().reverse(); },
+      enumerate:function(x){ return toArr(x).map(function(v, i){ return [i, v]; }); },
+      zip:function(){ var ls = [].slice.call(arguments).map(toArr), n = Math.min.apply(null, ls.map(function(l){ return l.length; })), r = []; for(var i = 0; i < n; i++) r.push(ls.map(function(l){ return l[i]; })); return r; },
+      print:function(){ out.push([].slice.call(arguments).map(show).join(" ")); if(out.length > 200) out.shift(); return null; },
+      input:function(){ return String(level); }
+    };
+    function rlen(r){ var n = Math.ceil((r.b - r.a) / r.s); return Math.max(0, n); }
+    function toArr(x){
+      if(Array.isArray(x)) return x;
+      if(typeof x === "string") return x.split("");
+      if(x && x.rng){ var a = [], n = rlen(x); if(n > 2000000) fail("범위가 너무 큽니다"); for(var i = 0; i < n; i++) a.push(x.a + i * x.s); return a; }
+      return fail("반복할 수 없는 값입니다");
+    }
+    function show(x){
+      if(x === null) return "None"; if(x === true) return "True"; if(x === false) return "False";
+      if(Array.isArray(x)) return "[" + x.map(function(v){ return typeof v === "string" ? "'" + v + "'" : show(v); }).join(", ") + "]";
+      if(x && x.rng) return "range(" + x.a + ", " + x.b + ")";
+      if(typeof x === "function" || (x && x.pyfunc)) return "<function>";
+      return String(x);
+    }
+    function truth(x){
+      if(x === null || x === false || x === 0 || x === "") return false;
+      if(Array.isArray(x)) return x.length > 0;
+      if(x && x.rng) return rlen(x) > 0;
+      return true;
+    }
+    function num(x){ return typeof x === "boolean" ? (x ? 1 : 0) : x; }
+    function isNum(x){ return typeof x === "number" || typeof x === "boolean"; }
+    function eq(a, b){
+      if(isNum(a) && isNum(b)) return num(a) === num(b);
+      if(Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(function(v, i){ return eq(v, b[i]); });
+      return a === b;
+    }
+    function cmpv(a, b){
+      if(isNum(a) && isNum(b)) return num(a) - num(b);
+      if(typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;
+      if(Array.isArray(a) && Array.isArray(b)){ for(var i = 0; i < Math.min(a.length, b.length); i++){ var c = cmpv(a[i], b[i]); if(c) return c; } return a.length - b.length; }
+      return fail("비교할 수 없는 값입니다");
+    }
+    function binop(op, a, b){
+      if(op === "+"){
+        if(isNum(a) && isNum(b)) return num(a) + num(b);
+        if(typeof a === "string" && typeof b === "string") return a + b;
+        if(Array.isArray(a) && Array.isArray(b)) return a.concat(b);
+        return fail("'+'를 쓸 수 없는 값입니다");
+      }
+      if(op === "*"){
+        if(isNum(a) && isNum(b)) return num(a) * num(b);
+        var s = typeof a === "string" || Array.isArray(a) ? a : b, k = s === a ? b : a;
+        if((typeof s === "string" || Array.isArray(s)) && isNum(k)){
+          k = Math.max(0, num(k)); if(s.length * k > 2000000) fail("결과가 너무 큽니다");
+          if(typeof s === "string") return s.repeat(k);
+          var r = []; for(var i = 0; i < k; i++) r = r.concat(s); return r;
+        }
+        return fail("'*'를 쓸 수 없는 값입니다");
+      }
+      if(!isNum(a) || !isNum(b)) return fail("'" + op + "'를 쓸 수 없는 값입니다");
+      a = num(a); b = num(b);
+      if(op === "-") return a - b;
+      if(op === "/"){ if(b === 0) fail("0으로 나눌 수 없습니다"); return a / b; }
+      if(op === "//"){ if(b === 0) fail("0으로 나눌 수 없습니다"); return Math.floor(a / b); }
+      if(op === "%"){ if(b === 0) fail("0으로 나눌 수 없습니다"); var m = a % b; return m !== 0 && (m < 0) !== (b < 0) ? m + b : m; }
+      if(op === "**") return Math.pow(a, b);
+      return fail("알 수 없는 연산 " + op);
+    }
+    function contains(c, x){
+      if(typeof c === "string") return typeof x === "string" && c.indexOf(x) >= 0;
+      return toArr(c).some(function(v){ return eq(v, x); });
+    }
+    var globalFrame = { v:G, decl:Object.create(null), isG:true };
+    var KEY = function(x){ return "$" + x; };
+    function lookup(name, fr){
+      if(!fr.isG && (KEY(name) in fr.v)) return fr.v[KEY(name)];
+      if(KEY(name) in G) return G[KEY(name)];
+      if(Object.prototype.hasOwnProperty.call(B, name)) return B[name];
+      return fail("name '" + name + "' is not defined");
+    }
+    function store(name, val, fr){
+      if(fr.isG || fr.decl[name]) G[KEY(name)] = val; else fr.v[KEY(name)] = val;
+    }
+    function assignTo(t, val, fr){
+      if(t.k === "name") return store(t.v, val, fr);
+      if(t.k === "tuple" || t.k === "list"){
+        var arr = toArr(val);
+        if(arr.length !== t.items.length) fail("언패킹할 값의 개수가 맞지 않습니다");
+        t.items.forEach(function(it, i){ assignTo(it, arr[i], fr); });
+        return;
+      }
+      if(t.k === "index"){
+        var c = ev(t.a, fr), i = ev(t.i, fr);
+        if(!Array.isArray(c)) fail("항목을 바꿀 수 없는 값입니다");
+        if(i < 0) i += c.length;
+        if(i < 0 || i >= c.length) fail("list assignment index out of range");
+        c[i] = val; return;
+      }
+      fail("할당할 수 없는 대상입니다");
+    }
+    function callFn(f, args, line){
+      tick(); curLine = line || curLine;
+      if(typeof f === "function") return f.apply(null, args);
+      if(f && f.pyfunc){
+        var d = f.def;
+        if(args.length > d.params.length) fail(d.name + "()에 인자가 너무 많습니다");
+        if(f.depth > 200) fail("재귀 깊이가 너무 깊습니다");
+        var fr = { v:Object.create(null), decl:Object.create(null), isG:false };
+        d.params.forEach(function(pn, i){
+          if(i < args.length) fr.v[KEY(pn)] = args[i];
+          else if(f.defs[i] !== undefined && f.defs[i] !== null) fr.v[KEY(pn)] = f.defs[i];
+          else fail(d.name + "() missing argument '" + pn + "'");
+        });
+        f.depth = (f.depth || 0) + 1;
+        try{ var r = execBlock(d.body, fr); }finally{ f.depth--; }
+        return r && r.sig === "return" ? r.v : null;
+      }
+      return fail("호출할 수 없는 값입니다");
+    }
+    function ev(e, fr){
+      switch(e.k){
+        case "num": case "str": case "const": return e.v;
+        case "name": return lookup(e.v, fr);
+        case "tuple": case "list": return e.items.map(function(x){ return ev(x, fr); });
+        case "un": { var v = ev(e.a, fr); if(!isNum(v)) fail("단항 연산을 쓸 수 없는 값입니다", e.line); return e.op === "-" ? -num(v) : num(v); }
+        case "bin": curLine = e.line; return binop(e.op, ev(e.a, fr), ev(e.b, fr));
+        case "and": { var l = ev(e.a, fr); return truth(l) ? ev(e.b, fr) : l; }
+        case "or": { var l2 = ev(e.a, fr); return truth(l2) ? l2 : ev(e.b, fr); }
+        case "not": return !truth(ev(e.a, fr));
+        case "cond": return truth(ev(e.c, fr)) ? ev(e.a, fr) : ev(e.b, fr);
+        case "cmp": {
+          curLine = e.line; var a = ev(e.left, fr);
+          for(var i = 0; i < e.ops.length; i++){
+            var b = ev(e.rights[i], fr), op = e.ops[i], ok;
+            if(op === "==") ok = eq(a, b); else if(op === "!=") ok = !eq(a, b);
+            else if(op === "<") ok = cmpv(a, b) < 0; else if(op === ">") ok = cmpv(a, b) > 0;
+            else if(op === "<=") ok = cmpv(a, b) <= 0; else if(op === ">=") ok = cmpv(a, b) >= 0;
+            else if(op === "in") ok = contains(b, a); else if(op === "not in") ok = !contains(b, a);
+            else if(op === "is") ok = a === b; else ok = a !== b;
+            if(!ok) return false; a = b;
+          }
+          return true;
+        }
+        case "call": {
+          if(e.f.k === "attr"){
+            var obj = ev(e.f.a, fr), nm = e.f.name, args0 = e.args.map(function(x){ return ev(x, fr); });
+            curLine = e.line;
+            if(obj && obj.mod){ if(!Object.prototype.hasOwnProperty.call(obj.mod, nm)) fail("module has no attribute '" + nm + "'"); return callFn(obj.mod[nm], args0, e.line); }
+            if(Array.isArray(obj)){
+              if(nm === "append"){ obj.push(args0[0]); return null; }
+              if(nm === "pop"){ if(!obj.length) fail("pop from empty list"); return obj.pop(); }
+              if(nm === "extend"){ toArr(args0[0]).forEach(function(x){ obj.push(x); }); return null; }
+              if(nm === "index"){ for(var q = 0; q < obj.length; q++) if(eq(obj[q], args0[0])) return q; fail("값이 리스트에 없습니다"); }
+              if(nm === "count") return obj.filter(function(x){ return eq(x, args0[0]); }).length;
+            }
+            if(typeof obj === "string"){
+              if(nm === "split") return args0.length ? obj.split(args0[0]) : obj.trim().split(/\s+/).filter(Boolean);
+              if(nm === "strip") return obj.trim();
+              if(nm === "upper") return obj.toUpperCase();
+              if(nm === "lower") return obj.toLowerCase();
+            }
+            return fail("지원하지 않는 메서드 '." + nm + "()'");
+          }
+          var f = ev(e.f, fr), args = e.args.map(function(x){ return ev(x, fr); });
+          return callFn(f, args, e.line);
+        }
+        case "attr": {
+          var o = ev(e.a, fr);
+          if(o && o.mod){ if(!Object.prototype.hasOwnProperty.call(o.mod, e.name)) fail("module has no attribute '" + e.name + "'", e.line); return o.mod[e.name]; }
+          return fail("지원하지 않는 속성 '." + e.name + "'", e.line);
+        }
+        case "index": {
+          var c = ev(e.a, fr), i2 = ev(e.i, fr);
+          if(!isNum(i2)) fail("인덱스는 정수여야 합니다", e.line); i2 = num(i2);
+          var arr = (c && c.rng) ? toArr(c) : c;
+          if(typeof arr !== "string" && !Array.isArray(arr)) fail("인덱스를 쓸 수 없는 값입니다", e.line);
+          if(i2 < 0) i2 += arr.length;
+          if(i2 < 0 || i2 >= arr.length) fail("index out of range", e.line);
+          return arr[i2];
+        }
+        case "slice": {
+          var c2 = ev(e.a, fr), lo = e.lo ? ev(e.lo, fr) : null, hi = e.hi ? ev(e.hi, fr) : null;
+          if(c2 && c2.rng) c2 = toArr(c2);
+          if(typeof c2 !== "string" && !Array.isArray(c2)) fail("슬라이스를 쓸 수 없는 값입니다", e.line);
+          return c2.slice(lo === null ? 0 : lo, hi === null ? c2.length : hi);
+        }
+      }
+      return fail("지원하지 않는 식입니다", e.line);
+    }
+    function iterate(v, cb){
+      if(v && v.rng){
+        var n = rlen(v);
+        for(var i = 0; i < n; i++){ if(cb(v.a + i * v.s) === false) return; }
+        return;
+      }
+      var arr = toArr(v).slice();
+      for(var j = 0; j < arr.length; j++){ if(cb(arr[j]) === false) return; }
+    }
+    function execBlock(list, fr){
+      for(var i = 0; i < list.length; i++){
+        var r = exec(list[i], fr);
+        if(r) return r;
+      }
+      return null;
+    }
+    function exec(s, fr){
+      tick(); curLine = s.line;
+      switch(s.k){
+        case "pass": return null;
+        case "expr": ev(s.e, fr); return null;
+        case "seq": return execBlock(s.body, fr);
+        case "assign": { var val = ev(s.v, fr); s.targets.forEach(function(t){ assignTo(t, val, fr); }); return null; }
+        case "aug": {
+          var cur = ev(s.target, fr), r = binop(s.op, cur, ev(s.v, fr));
+          assignTo(s.target, r, fr); return null;
+        }
+        case "if": return truth(ev(s.cond, fr)) ? execBlock(s.body, fr) : (s.els ? execBlock(s.els, fr) : null);
+        case "for": {
+          var itv = ev(s.iter, fr), res = null;
+          iterate(itv, function(x){
+            if(s.names.length === 1) store(s.names[0], x, fr); else assignTo({ k:"tuple", items:s.names.map(function(nm){ return { k:"name", v:nm }; }) }, x, fr);
+            tick();
+            var r2 = execBlock(s.body, fr);
+            if(r2){ if(r2.sig === "break") return false; if(r2.sig === "continue") return true; res = r2; return false; }
+          });
+          return res;
+        }
+        case "while": {
+          while(truth(ev(s.cond, fr))){
+            tick();
+            var r3 = execBlock(s.body, fr);
+            if(r3){ if(r3.sig === "break") break; if(r3.sig === "continue") continue; return r3; }
+          }
+          return null;
+        }
+        case "break": return { sig:"break" };
+        case "continue": return { sig:"continue" };
+        case "return": return { sig:"return", v:s.v ? ev(s.v, fr) : null };
+        case "global": s.names.forEach(function(nm){ fr.decl[nm] = true; }); return null;
+        case "def": store(s.name, { pyfunc:true, def:s, defs:s.defs.map(function(d){ return d ? ev(d, fr) : null; }), depth:0 }, fr); return null;
+        case "import":
+          s.names.forEach(function(p){
+            if(p[0] !== "to11") fail("지원하지 않는 모듈입니다: " + p[0], s.line);
+            store(p[1] || p[0], { mod:to11 }, fr);
+          });
+          return null;
+        case "from":
+          if(s.mod !== "to11") fail("지원하지 않는 모듈입니다: " + s.mod, s.line);
+          if(s.names === "*") Object.keys(to11).forEach(function(k){ store(k, to11[k], fr); });
+          else s.names.forEach(function(p){
+            if(!Object.prototype.hasOwnProperty.call(to11, p[0])) fail("cannot import name '" + p[0] + "' from 'to11'", s.line);
+            store(p[1] || p[0], to11[p[0]], fr);
+          });
+          return null;
+      }
+      return fail("지원하지 않는 문장입니다", s.line);
+    }
+    var ast = parse(tokenize(src));
+    try{ execBlock(ast, globalFrame); }
+    catch(e){ if(e !== "TRUNC") throw e; }
+    return { moves:moves, out:out, truncated:truncated };
+  }
+  return { run:run, PyError:PyError, tokenize:tokenize, parse:parse };
+})();
+
+/* ================= python text <-> block tree ================= */
+var HEADER = ["from to11 import *", "n = int(input())", "set_board(n)"];
+var DIRNAME = ["up", "right", "down", "left"];
+var VARS = ["i", "j", "k", "l", "m"];
+function isHeaderLine(t){
+  return /^from\s+to11\s+import\s+\*$/.test(t) || /^n\s*=\s*int\(\s*input\(\s*\)\s*\)$/.test(t) || /^set_board\(\s*n\s*\)$/.test(t);
+}
+function textToTree(text){
+  var raw = text.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"), items = [], i;
+  for(i = 0; i < raw.length; i++){
+    var ln = raw[i];
+    if(!/\S/.test(ln)) continue;
+    var ind = /^ */.exec(ln)[0].length;
+    items.push({ ind:ind, text:ln.slice(ind), full:ln });
+  }
+  var pos = 0;
+  function build(minInd){
+    var out = [];
+    while(pos < items.length && items[pos].ind >= minInd){
+      var it = items[pos++], kids = [];
+      while(pos < items.length && items[pos].ind > it.ind) kids.push(items[pos++]);
+      out.push({ it:it, kids:kids });
+    }
+    return out;
+  }
+  function rawText(st){
+    var lines = [st.it.text];
+    st.kids.forEach(function(k){ lines.push(k.full.slice(st.it.ind)); });
+    return lines.join("\n");
+  }
+  function conv(stmts, top){
+    var tree = [], prefix = top;
+    stmts.forEach(function(st){
+      var t = st.it.text, m;
+      if(prefix && !st.kids.length && isHeaderLine(t)) return;
+      prefix = false;
+      if(!st.kids.length && (m = /^(?:to11\.)?(up|right|down|left)\(\s*\)\s*(#.*)?$/.exec(t))){
+        tree.push({ t:"m", d:DIRNAME.indexOf(m[1]) }); return;
+      }
+      if(st.kids.length && (m = /^for\s+([A-Za-z_]\w*)\s+in\s+range\(\s*(\d+)\s*\)\s*:\s*(#.*)?$/.exec(t))){
+        tree.push({ t:"rep", v:m[1], n:parseInt(m[2], 10), body:conv(subStmts(st.kids), false) }); return;
+      }
+      if(st.kids.length && (m = /^if\s+n\s*==\s*(\d+)\s*:\s*(#.*)?$/.exec(t))){
+        tree.push({ t:"if", k:parseInt(m[1], 10), body:conv(subStmts(st.kids), false) }); return;
+      }
+      tree.push({ t:"raw", text:rawText(st) });
+    });
+    return tree;
+  }
+  function subStmts(kids){
+    // re-nest a flat list of deeper lines into statements
+    var save = [items, pos]; items = kids; pos = 0;
+    var r = build(kids.length ? kids[0].ind : 0);
+    items = save[0]; pos = save[1];
+    return r;
+  }
+  return conv(build(0), true);
+}
+function treeToText(tree){
+  var lines = HEADER.slice(), blank = true;
+  function gen(list, ind, depth){
+    var pad = new Array(ind + 1).join(" ");
+    list.forEach(function(nd){
+      if(nd.t === "m") lines.push(pad + DIRNAME[nd.d] + "()");
+      else if(nd.t === "rep"){
+        lines.push(pad + "for " + (nd.v || VARS[Math.min(depth, VARS.length - 1)]) + " in range(" + nd.n + "):");
+        if(nd.body.length) gen(nd.body, ind + 4, depth + 1); else lines.push(pad + "    pass");
+      } else if(nd.t === "if"){
+        lines.push(pad + "if n == " + nd.k + ":");
+        if(nd.body.length) gen(nd.body, ind + 4, depth + 1); else lines.push(pad + "    pass");
+      } else {
+        String(nd.text).split("\n").forEach(function(l){ lines.push(l.length ? pad + l : l); });
+      }
+    });
+  }
+  lines.push("");
+  gen(tree, 0, 0);
+  return lines.join("\n") + "\n";
+}
+
 var LV = {"1":{"board":[[-1,-1,64,64],[0,64,64,0],[64,-1,-1,0],[32,32,128,0]],"cut":[5,15,20]},"2":{"board":[[32,128,32,32],[-1,64,128,0],[-1,64,-1,0],[0,0,-1,32]],"cut":[8,15,20]},"3":{"board":[[16,0,4,64],[4,0,8,-1],[-1,-1,128,256],[-1,32,0,0]],"cut":[11,25,30]},"4":{"board":[[16,4,128,-1],[32,8,-1,8],[4,64,64,16],[16,16,8,128]],"cut":[17,20,40]},"5":{"board":[[-1,-1,0,-1],[256,8,2,2],[32,2,64,2],[128,16,-1,0]],"cut":[14,30,40]},"6":{"board":[[0,0,64,-1],[0,-1,32,64],[0,256,-1,0],[32,0,-1,64]],"cut":[11,15,20]},"7":{"board":[[0,256,-1,0],[0,16,128,32],[64,0,0,-1],[-1,16,-1,0]],"cut":[10,15,20]},"8":{"board":[[64,-1,32,32],[0,-1,64,16],[16,64,32,128],[0,-1,-1,64]],"cut":[16,30,40]},"9":{"board":[[2,-1,64,128],[32,4,128,4],[2,2,64,64],[2,8,8,-1]],"cut":[18,30,40]},"10":{"board":[[64,64,-1,32],[32,64,32,2],[8,-1,2,64],[16,64,4,64]],"cut":[14,23,40]},"11":{"board":[[-1,32,16,-1],[2,2,-1,8],[2,32,2,256],[-1,16,128,16]],"cut":[19,30,40]},"12":{"board":[[32,64,64,8],[-1,8,64,32],[-1,-1,-1,128],[16,16,16,64]],"cut":[22,50,90]},"13":{"board":[[-1,8,0,8],[-1,0,32,32],[-1,128,-1,0],[256,0,16,32]],"cut":[14,50,99]},"14":{"board":[[2,-1,-1,8],[2,32,2,256],[16,8,32,8],[8,2,8,128]],"cut":[17,40,50]},"15":{"board":[[4,8,16,-1],[0,64,256,-1],[128,-1,4,0],[8,-1,8,16]],"cut":[23,90,99]},"16":{"board":[[0,-1,2,64,0],[0,-1,-1,-1,128],[8,0,0,-1,0],[0,0,256,-1,2],[0,16,32,4,0]],"cut":[36,50,75]},"17":{"board":[[0,0,0,0,0,0],[0,-1,0,-1,-1,128],[0,-1,0,-1,-1,64],[0,-1,0,-1,-1,256],[32,-1,16,-1,-1,4],[2,-1,8,-1,-1,2]],"cut":[48,64,95]},"18":{"board":[[-1,4,2,32,8,-1,2,32],[2,32,8,4,2,-1,8,4],[-1,4,-1,-1,8,4,2,32],[2,-1,8,4,2,0,8,4],[8,4,2,32,8,4,2,32],[2,-1,8,4,2,32,8,4],[8,4,2,32,8,4,2,-1],[-1,32,-1,4,2,32,8,4]],"cut":[31,43,65]},"19":{"board":[[0,0,-1,-1,0,0,0,-1,0,0,0,0,0,0,0,0],[0,-1,0,-1,0,-1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0],[0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[-1,0,-1,-1,2,0,0,0,0,0,0,0,0,-1,-1,-1],[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0],[-1,0,-1,0,0,0,0,0,0,0,0,-1,0,0,0,0],[0,0,0,-1,-1,0,0,0,-1,0,-1,0,0,0,0,0],[0,-1,0,-1,0,0,256,0,0,0,0,-1,0,0,0,0],[0,0,128,0,0,0,-1,0,-1,16,0,0,0,0,0,4],[0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,0,0],[-1,0,-1,0,0,2,-1,64,0,0,0,0,0,-1,-1,-1],[0,0,0,0,0,0,0,-1,0,0,0,-1,0,0,0,-1],[0,0,-1,0,0,0,0,0,0,0,-1,-1,-1,-1,0,0],[0,0,0,0,-1,-1,0,32,0,0,0,0,0,0,0,0],[-1,-1,-1,0,0,-1,0,0,0,0,0,0,-1,0,-1,-1]],"cut":[40,55,85]},"20":{"board":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,64,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,0,-1,0,-1,0,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,-1,0,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,-1,-1,0,-1,0,0,-1,-1,0,0,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1,0,0,0,0,0,0,-1,-1,-1,-1,-1,0,0,-1,64,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1,0,0,-1,64,0,0,-1,-1,-1,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,0,-1,64,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,64,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1],[-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1],[-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],[-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1],[-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,64,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1],[-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1],[0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1],[0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1],[0,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,-1,64,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0],[64,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0],[-1,0,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0],[-1,0,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0],[-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,0,0,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0],[-1,-1,-1,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0],[-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,0,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,0],[-1,-1,-1,0,0,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,-1,0],[-1,-1,-1,0,0,-1,0,-1,0,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,0,-1,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,0,0],[-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,-1],[-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,0,-1,0,-1,-1,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,0,0,-1,-1,-1,-1,0,0,0,0,0,0,0,-1,0,0,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,0,-1,0,-1,-1,0,-1,0,0,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,0,0,0,-1,-1,-1,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,-1,0,0,0,-1,0,0,0,-1,-1,-1,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,0,0,-1,0,-1,-1,-1,-1,-1,0,-1,0,0,0,0,-1,0,-1,-1,0,-1,0,0,-1,0,0,0,0,-1,0,0,-1,0,0,0,-1,-1,-1,-1,-1,0,0,0,-1,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,0,-1,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,-1,-1,0,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,0,0,-1,0,-1,0,-1,0,0,0,0,-1,0,-1,-1,0,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,-1,0,0,-1,-1,-1,-1,-1,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,0,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,-1,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,0,0,-1,0,0,0,0,-1,0,-1,-1,0,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1,0,0,-1,-1,0,0,0,0,-1,0,-1,0,-1,0,0,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,-1,-1,0,-1,0,0,-1,0,0,-1,0,0,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,0,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,0,0,0,-1,-1,0,0,0,-1,-1,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,0,0,-1,-1,0,0,0,0,-1,-1,-1,-1,0,-1,-1,-1,0,0,0,0,0,-1,0,-1,0,-1,0,0,-1,-1,0,0,-1,0,0,-1,-1,-1,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,0,0,-1,0,0,-1,0,-1,0,0,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,-1,0,-1,-1,0,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,-1,0,0,-1,0,0,0,0],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,0,0,0,-1,-1,-1,0,0,0,0,-1,-1,0,-1,0,-1,-1,0,0,0,0,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,-1,0,0,0,0,0,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,0,0,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1]],"cut":[759,839,1143]}};
 var NLV = 20, MENU_COLS = 5, MENU_ROWS = 4;
 var $ = function(s){ return document.querySelector(s); };
@@ -980,7 +1762,7 @@ var el = {
 };
 
 var level = null;        // null = menu
-var core = null, movesTaken = 0, won = false, over = false, undoStack = [];
+var core = null, movesTaken = 0, won = false, over = false, undoStack = [], moveLog = [], NOANIM = false;
 var M = null;            // current metrics
 
 function medalFor(k, moves){
@@ -993,7 +1775,7 @@ function beaten(k){ return medalOfBest(k) > 0; }
 
 /* ---------- layout ---------- */
 function metrics(rows, cols){
-  var vw = window.innerWidth, vh = window.innerHeight, mobile = vw <= 520, F, sp, ts, H;
+  var vw = areaWidth(), vh = window.innerHeight, mobile = window.innerWidth <= 520, F, sp, ts, H;
   if(cols <= 8){
     F = mobile ? 280 : 500; F = Math.min(F, vw - (mobile ? 40 : 24));
     var base = mobile ? 10 : 15;
@@ -1094,6 +1876,13 @@ function addTile(tile){
   var p = tile.previousPosition || { x:tile.x, y:tile.y };
   var cls = ["tile", "tile-" + tile.value];
   if(tile.value > 2048) cls.push("tile-super");
+  if(NOANIM){   // quiet redraw: tiles go straight to their final cell, no slide / pop animation
+    setPos(wr, tile.x, tile.y);
+    inn.className = "tile-inner"; inn.textContent = tile.value;
+    sizeTile(wr, inn, String(tile.value).length);
+    wr.className = cls.join(" "); wr.appendChild(inn); el.tiles.appendChild(wr);
+    return;
+  }
   setPos(wr, p.x, p.y);
   inn.className = "tile-inner"; inn.textContent = tile.value;
   sizeTile(wr, inn, String(tile.value).length);
@@ -1109,8 +1898,9 @@ function addTile(tile){
   }
   wr.appendChild(inn); el.tiles.appendChild(wr);
 }
-function actuate(){
+function actuate(quiet){
   window.requestAnimationFrame(function(){
+    NOANIM = !!quiet;
     el.tiles.innerHTML = "";
     if(core) core.tiles().forEach(addTile);
     var b = level && best[level];
@@ -1119,6 +1909,7 @@ function actuate(){
     el.moves.textContent = movesTaken;
     el.next.className = "next-button" + (level && level < NLV ? "" : " locked");
     if(won || over) showMessage();
+    renderLog();
   });
 }
 function setMedalNumbers(c){
@@ -1146,8 +1937,8 @@ function clearMessage(){
 
 /* ---------- game flow ---------- */
 function startLevel(k){
-  level = k; won = over = false; movesTaken = 0; undoStack = [];
-  clearMessage();
+  level = k; won = over = false; movesTaken = 0; undoStack = []; moveLog = [];
+  stopPlay(); clearSession(); clearMessage();
   var b = LV[k].board;
   core = new Core(b);
   buildGrid(core.rows, core.cols, false);
@@ -1159,8 +1950,8 @@ function startLevel(k){
   actuate();
 }
 function showMenu(){
-  level = null; core = null; won = over = false; movesTaken = 0; undoStack = [];
-  clearMessage();
+  level = null; core = null; won = over = false; movesTaken = 0; undoStack = []; moveLog = [];
+  stopPlay(); clearSession(); clearMessage();
   buildGrid(MENU_ROWS, MENU_COLS, true);
   setMedalNumbers(null);
   el.ctx.innerHTML = '<strong class="important">TOUCH A SQUARE TO PLAY LEVEL</strong>';
@@ -1195,28 +1986,43 @@ function nextLevel(force){
   if(level >= NLV){ if(force) showMenu(); return; }   // Next is disabled on the last puzzle
   startLevel(level + 1);
 }
+function recordBest(){
+  if(!best[level] || movesTaken < best[level]){ best[level] = movesTaken; sset("to11best", JSON.stringify(best)); }
+}
+function afterMove(){
+  if(core.hasTarget()){ won = true; recordBest(); }
+  else if(!core.movesAvailable() || movesTaken >= LV[level].cut[2]) over = true;
+}
 function doMove(d){
   if(!core || won || over) return;
+  if(session){ stopPlay(); leaveSession(); }          // a manual move after a code run starts from the shown position
   var snap = { v: core.values(), m: movesTaken };
   if(!core.move(d)){ core.tiles().forEach(function(t){ t.previousPosition = null; }); return; }
-  undoStack.push(snap); movesTaken++;
-  if(core.hasTarget()){
-    won = true;
-    if(!best[level] || movesTaken < best[level]){ best[level] = movesTaken; sset("to11best", JSON.stringify(best)); }
-  } else if(!core.movesAvailable() || movesTaken >= LV[level].cut[2]){
-    over = true;
-  }
+  undoStack.push(snap); moveLog.push(d); movesTaken++;
+  afterMove();
   actuate();
 }
 function undo(){
+  if(session){ stopPlay(); setStep(session.cur - 1, false); return; }
   if(!core || !undoStack.length) return;
-  var s = undoStack.pop(); core = new Core(s.v); movesTaken = s.m; won = over = false;
-  clearMessage(); actuate();
+  var s = undoStack.pop(); moveLog.pop(); core = new Core(s.v); movesTaken = s.m; won = over = false;
+  clearMessage(); actuate(true);
+}
+function restoreTo(k){ while(moveLog.length > k && undoStack.length) undo(); }
+function renderLog(){
+  var box = document.getElementById("moveLog"); if(!box) return;
+  var h = '<div class="ml-head">이동 기록 <b>' + moveLog.length + '</b>수 <span>(칸을 누르면 그 시점으로 되돌아갑니다)</span></div><div class="ml-body">';
+  moveLog.forEach(function(d, i){ h += '<i class="ml d' + d + '" data-i="' + (i + 1) + '" title="' + (i + 1) + '번째 이동">' + ARROWS[d] + '</i>'; });
+  if(!moveLog.length) h += '<em>아직 움직이지 않았습니다</em>';
+  box.innerHTML = h + '</div>';
+  var body = box.querySelector(".ml-body"); body.scrollTop = body.scrollHeight;
+  var bb = document.querySelector(".back-button"); if(bb) bb.classList.toggle("locked", !(level && moveLog.length));
 }
 
 /* ---------- input (port of the original keyboard_input_manager) ---------- */
 var keyMap = { 38:0, 39:1, 40:2, 37:3, 75:0, 76:1, 74:2, 72:3, 87:0, 68:1, 83:2, 65:3 };
 document.addEventListener("keydown", function(e){
+  if(e.target && e.target.closest && e.target.closest("input,textarea,select,button")) return;   // typing in the coding panel
   var mod = e.altKey || e.ctrlKey || e.metaKey || e.shiftKey, m = keyMap[e.which];
   if(!mod){
     if(m !== undefined){ e.preventDefault(); doMove(m); }
@@ -1238,9 +2044,10 @@ el.gameC.addEventListener("touchend", function(e){
   if(Math.max(ax, ay) > 10 && level) doMove(ax > ay ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
   e.preventDefault();
 }, { passive:false });
-var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if(level){ var s = { c:core, m:movesTaken, w:won, o:over, h:undoStack }; var c = core; buildGrid(c.rows, c.cols); buildWalls(); actuate(); } else showMenu(); }, 150); });
+var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(relayout, 150); });
 
 function init(){
+  initCode();
   var h = parseInt((location.hash || "").replace("#p", ""), 10);
   if(h >= 1 && h <= NLV) startLevel(h); else showMenu();
 }
@@ -1250,6 +2057,350 @@ function go(){ if(started) return; started = true; init(); }
 try{
   Promise.race([ document.fonts.load("bold 100px 'Clear Sans'"), new Promise(function(r){ setTimeout(r, 1500); }) ]).then(go, go);
 }catch(e){ go(); }
+
+/* ================= coding panel: python editor + block editor + runner ================= */
+var DEFAULT_CODE = "from to11 import *\nn = int(input())\nset_board(n)\n\nif n == 1:\n    left()\n    down()\n    left()\n    down()\n    down()\n";
+var codeText = sget("to11code") || DEFAULT_CODE;
+var codeMode = sget("to11mode") === "blk" ? "blk" : "py";
+var blockTree = [];
+var panelOpen = false;
+var session = null, playing = false, playRaf = 0, playLast = 0, playAcc = 0;
+var ARROWS = ["↑", "→", "↓", "←"], LABELS = ["위로 이동", "오른쪽으로 이동", "아래로 이동", "왼쪽으로 이동"];
+var SPEEDS = [["느리게 (2수/초)", 2], ["보통 (6수/초)", 6], ["빠르게 (25수/초)", 25], ["매우 빠르게 (120수/초)", 120], ["최대 (600수/초)", 600], ["즉시 (한 번에)", 0]];
+var CP = 25;
+var cp = {};
+["codePanel", "pyArea", "pyBox", "pyHl", "blkBox", "blkPal", "blkWs", "runBtn", "playBtn", "firstBtn", "prevBtn", "nextBtn", "slider", "stepLbl",
+ "speedSel", "stepChk", "resultBox", "outBox", "tabPy", "tabBlk", "closeBtn"].forEach(function(id){ cp[id] = document.getElementById(id); });
+
+/* ---------- panel open / close ---------- */
+function areaWidth(){
+  var vw = window.innerWidth;
+  return (panelOpen && vw >= 1000) ? vw - 484 : vw;
+}
+function relayout(){
+  if(level && core){ buildGrid(core.rows, core.cols, false); buildWalls(); actuate(true); }
+  else showMenu();
+}
+function setPanel(open){
+  if(open === panelOpen) return;
+  panelOpen = open;
+  document.body.classList.toggle("coding", open);
+  $(".code-button").classList.toggle("on", open);
+  if(!open){ stopPlay(); if(session) leaveSession(); }
+  relayout();
+}
+
+/* ---------- python editor ---------- */
+var LH = 20, PAD = 8;
+function setHL(line){
+  if(!line){ cp.pyHl.style.display = "none"; return; }
+  var ta = cp.pyArea, top = PAD + (line - 1) * LH;
+  if(top < ta.scrollTop) ta.scrollTop = Math.max(0, top - LH);
+  else if(top + LH > ta.scrollTop + ta.clientHeight) ta.scrollTop = top + LH - ta.clientHeight + LH;
+  cp.pyHl.style.display = "block"; cp.pyHl.style.top = (top - ta.scrollTop) + "px";
+}
+cp.pyArea.addEventListener("scroll", function(){ if(cp.pyHl.style.display === "block" && session && session.cur > 0) setHL(session.lines[session.cur - 1]); });
+cp.pyArea.addEventListener("input", function(){ codeText = cp.pyArea.value; sset("to11code", codeText); setHL(0); });
+cp.pyArea.addEventListener("keydown", function(e){
+  var ta = cp.pyArea, s = ta.selectionStart, t = ta.selectionEnd, v = ta.value;
+  if(e.key === "Tab" && !e.ctrlKey && !e.altKey){
+    e.preventDefault();
+    if(e.shiftKey){
+      var ls = v.lastIndexOf("\n", s - 1) + 1, m = /^ {1,4}/.exec(v.slice(ls));
+      if(m){ ta.value = v.slice(0, ls) + v.slice(ls + m[0].length); ta.selectionStart = ta.selectionEnd = Math.max(ls, s - m[0].length); }
+    } else { ta.value = v.slice(0, s) + "    " + v.slice(t); ta.selectionStart = ta.selectionEnd = s + 4; }
+    ta.dispatchEvent(new Event("input"));
+  } else if(e.key === "Enter" && !e.ctrlKey && !e.shiftKey){
+    e.preventDefault();
+    var ls2 = v.lastIndexOf("\n", s - 1) + 1, cur = v.slice(ls2, s), ind = /^ */.exec(cur)[0];
+    if(/:\s*(#.*)?$/.test(cur.trimEnd())) ind += "    ";
+    ta.value = v.slice(0, s) + "\n" + ind + v.slice(t); ta.selectionStart = ta.selectionEnd = s + 1 + ind.length;
+    ta.dispatchEvent(new Event("input"));
+  }
+});
+
+/* ---------- mode switch (python <-> blocks) ---------- */
+function currentSource(){ return codeMode === "py" ? cp.pyArea.value : treeToText(blockTree); }
+function applyMode(m){
+  codeMode = m; sset("to11mode", m); sset("to11code", codeText);
+  cp.pyBox.style.display = m === "py" ? "block" : "none";
+  cp.blkBox.style.display = m === "blk" ? "flex" : "none";
+  cp.tabPy.classList.toggle("on", m === "py"); cp.tabBlk.classList.toggle("on", m === "blk");
+  setHL(0);
+  if(m === "blk") renderBlocks();
+}
+function setMode(m){
+  if(m === codeMode) return;
+  if(codeMode === "py" && m === "blk"){ codeText = cp.pyArea.value; blockTree = textToTree(codeText); }
+  else if(codeMode === "blk" && m === "py"){ codeText = treeToText(blockTree); cp.pyArea.value = codeText; }
+  applyMode(m);
+}
+cp.tabPy.onclick = function(){ setMode("py"); };
+cp.tabBlk.onclick = function(){ setMode("blk"); };
+cp.closeBtn.onclick = function(){ setPanel(false); };
+$(".code-button").addEventListener("click", function(e){ e.preventDefault(); setPanel(!panelOpen); });
+
+/* ---------- block editor ---------- */
+var slots = [], elMap = new Map(), dragState = null;
+function newNode(type){
+  if(type[0] === "m") return { t:"m", d:parseInt(type[1], 10) };
+  if(type === "rep") return { t:"rep", n:2, body:[] };
+  return { t:"if", k:level || 1, body:[] };
+}
+function renderBlocks(){
+  slots = []; elMap = new Map();
+  cp.blkWs.innerHTML = "";
+  if(!blockTree.length){
+    var h = document.createElement("div"); h.className = "blk-hint"; h.textContent = "← 왼쪽 블록을 이곳으로 끌어다 놓으세요 (블록을 클릭해도 맨 아래에 추가됩니다)";
+    cp.blkWs.appendChild(h);
+  }
+  renderList(blockTree, cp.blkWs, 0, true);
+}
+function renderList(list, parent, depth, track){
+  var wrap = document.createElement("div"); wrap.className = "blk-list";
+  function addSlot(idx){
+    var s = document.createElement("div"); s.className = "blk-slot"; wrap.appendChild(s);
+    if(track) slots.push({ el:s, list:list, idx:idx });
+  }
+  addSlot(0);
+  list.forEach(function(nd, i){ wrap.appendChild(renderNode(nd, list, depth, track)); addSlot(i + 1); });
+  parent.appendChild(wrap);
+}
+function renderNode(nd, list, depth, track){
+  var el = document.createElement("div"); el.className = "blk";
+  if(track) elMap.set(el, { node:nd, list:list });
+  function xbtn(host){
+    var b = document.createElement("button"); b.className = "blk-x"; b.type = "button"; b.title = "삭제"; b.textContent = "×";
+    b.onclick = function(){ var i = list.indexOf(nd); if(i >= 0) list.splice(i, 1); renderBlocks(); };
+    host.appendChild(b);
+  }
+  function numInput(host, val, key){
+    var inp = document.createElement("input"); inp.type = "number"; inp.className = "num"; inp.min = 1; inp.max = 100000; inp.value = val;
+    inp.addEventListener("input", function(){ var v = parseInt(inp.value, 10); nd[key] = isFinite(v) && v >= 0 ? v : 1; });
+    host.appendChild(inp);
+  }
+  function txt(host, s){ var sp = document.createElement("span"); sp.textContent = s; host.appendChild(sp); }
+  if(nd.t === "m"){
+    el.classList.add("blk-m"); txt(el, ARROWS[nd.d]); el.firstChild.className = "ic"; txt(el, LABELS[nd.d]); xbtn(el);
+  } else if(nd.t === "rep" || nd.t === "if"){
+    el.classList.add("blk-c", nd.t === "rep" ? "blk-rep" : "blk-if");
+    var head = document.createElement("div"); head.className = "blk-head";
+    if(nd.t === "rep"){ numInput(head, nd.n, "n"); txt(head, "번 반복하기"); }
+    else { txt(head, "퍼즐 번호 n이"); numInput(head, nd.k, "k"); txt(head, "이면"); }
+    xbtn(head); el.appendChild(head);
+    var body = document.createElement("div"); body.className = "blk-body"; renderList(nd.body, body, depth + 1, track); el.appendChild(body);
+    var foot = document.createElement("div"); foot.className = "blk-foot"; el.appendChild(foot);
+  } else {
+    el.classList.add("blk-raw");
+    var ta = document.createElement("textarea"); ta.spellcheck = false; ta.value = nd.text; ta.rows = Math.max(1, String(nd.text).split("\n").length);
+    ta.addEventListener("input", function(){ nd.text = ta.value; ta.rows = Math.max(1, ta.value.split("\n").length); });
+    var lab = document.createElement("div"); lab.className = "raw-lab"; lab.textContent = "파이썬 코드";
+    el.appendChild(lab); el.appendChild(ta); xbtn(el);
+  }
+  return el;
+}
+/* palette */
+(function(){
+  var items = [["m0", "↑ 위로 이동"], ["m1", "→ 오른쪽으로 이동"], ["m2", "↓ 아래로 이동"], ["m3", "← 왼쪽으로 이동"], ["rep", "[n] 번 반복하기"], ["if", "퍼즐 번호 n이 [k]이면"]];
+  items.forEach(function(it){
+    var b = document.createElement("div"); b.className = "pal-item " + (it[0][0] === "m" ? "pal-m" : "pal-c"); b.dataset.type = it[0]; b.textContent = it[1];
+    cp.blkPal.appendChild(b);
+  });
+})();
+function beginPress(e, src){
+  var sx = e.clientX, sy = e.clientY, started = false;
+  function move(ev){
+    if(!started){
+      if(Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+      started = true; startDrag(src, ev);
+    }
+    dragMove(ev);
+  }
+  function up(ev){
+    document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+    if(started) endDrag(ev);
+    else if(src.from === "pal"){ blockTree.push(newNode(src.type)); renderBlocks(); }
+  }
+  document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+}
+function startDrag(src, ev){
+  var node, origin = null, ghostEl;
+  if(src.from === "ws"){
+    node = src.node; ghostEl = renderNode(node, [], 0, false);
+    var i = src.list.indexOf(node); origin = { list:src.list, idx:i }; src.list.splice(i, 1);
+  } else { node = newNode(src.type); ghostEl = renderNode(node, [], 0, false); }
+  ghostEl.classList.add("blk-ghost"); document.body.appendChild(ghostEl);
+  dragState = { node:node, origin:origin, ghost:ghostEl, target:null, del:false };
+  document.body.classList.add("blk-dragging");
+  if(src.from === "ws") renderBlocks();
+}
+function dragMove(ev){
+  var d = dragState; if(!d) return;
+  d.ghost.style.left = (ev.clientX + 8) + "px"; d.ghost.style.top = (ev.clientY + 4) + "px";
+  var pr = cp.blkPal.getBoundingClientRect(), wr = cp.blkWs.getBoundingClientRect();
+  var overPal = ev.clientX >= pr.left && ev.clientX <= pr.right && ev.clientY >= pr.top && ev.clientY <= pr.bottom;
+  cp.blkPal.classList.toggle("del", overPal && !!d.origin);
+  d.del = overPal && !!d.origin;
+  var inWs = ev.clientX >= wr.left - 10 && ev.clientX <= wr.right + 10 && ev.clientY >= wr.top - 10 && ev.clientY <= wr.bottom + 10;
+  if(d.target) d.target.el.classList.remove("hot");
+  d.target = null;
+  if(inWs && !overPal){
+    var best = null, bs = 1e9;
+    slots.forEach(function(s){
+      var r = s.el.getBoundingClientRect(), sc = Math.abs(ev.clientY - (r.top + r.height / 2)) + Math.abs(ev.clientX - (r.left + 14)) * 0.35;
+      if(sc < bs){ bs = sc; best = s; }
+    });
+    if(best){ d.target = best; best.el.classList.add("hot"); }
+    if(ev.clientY < wr.top + 24) cp.blkWs.scrollTop -= 12; else if(ev.clientY > wr.bottom - 24) cp.blkWs.scrollTop += 12;
+  }
+}
+function endDrag(ev){
+  var d = dragState; dragState = null; if(!d) return;
+  d.ghost.remove(); document.body.classList.remove("blk-dragging"); cp.blkPal.classList.remove("del");
+  if(d.target) d.target.list.splice(d.target.idx, 0, d.node);
+  else if(d.origin && !d.del) d.origin.list.splice(d.origin.idx, 0, d.node);
+  renderBlocks();
+}
+cp.blkWs.addEventListener("pointerdown", function(e){
+  if(e.button !== 0 || e.target.closest("input,textarea,button")) return;
+  var b = e.target.closest(".blk"); if(!b) return;
+  var info = elMap.get(b); if(!info) return;
+  e.preventDefault();
+  beginPress(e, { from:"ws", node:info.node, list:info.list });
+});
+cp.blkPal.addEventListener("pointerdown", function(e){
+  var b = e.target.closest(".pal-item"); if(!b || e.button !== 0) return;
+  e.preventDefault(); beginPress(e, { from:"pal", type:b.dataset.type });
+});
+
+/* ---------- running ---------- */
+function simulate(dirs, lv){
+  var cut = LV[lv].cut[2], c = new Core(LV[lv].board), cps = [c.values()], n = 0, status = "incomplete", failAt = -1;
+  for(var i = 0; i < dirs.length; i++){
+    if(!c.move(dirs[i])){ status = "invalid"; failAt = i; break; }
+    n++; if(n % CP === 0) cps.push(c.values());
+    if(c.hasTarget()){ status = "won"; break; }
+    if(n >= cut){ status = "toomany"; break; }
+    if(!c.movesAvailable()){ status = "stuck"; break; }
+  }
+  return { eff:n, status:status, failAt:failAt, cps:cps };
+}
+function say(kind, html){ cp.resultBox.className = "cp-result " + kind; cp.resultBox.innerHTML = html; }
+function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]; }); }
+function clearSession(){ session = null; cp.slider.disabled = true; cp.playBtn.disabled = true; cp.firstBtn.disabled = true; cp.prevBtn.disabled = true; cp.nextBtn.disabled = true; cp.stepLbl.textContent = "0 / 0"; cp.slider.max = 0; cp.slider.value = 0; setHL(0); }
+function leaveSession(){
+  var s = session, k = s ? s.cur : 0; clearSession();
+  if(s) rebuildHistory(s.dirs, k);
+}
+function rebuildHistory(dirs, k){
+  var c = new Core(LV[level].board); undoStack = []; moveLog = [];
+  for(var i = 0; i < k; i++){ undoStack.push({ v:c.values(), m:i }); c.move(dirs[i]); moveLog.push(dirs[i]); }
+}
+function runCode(){
+  stopPlay();
+  if(!level){ say("err", "먼저 퍼즐(1~20번)을 선택하세요. Menu에서 고를 수 있습니다."); return; }
+  var src = currentSource(), res;
+  try{ res = PY.run(src, level, { cap:LV[level].cut[2] + 1 }); }
+  catch(e){
+    if(e instanceof PY.PyError){ say("err", "<b>오류</b> " + (e.line ? "(" + e.line + "번째 줄) " : "") + esc(e.msg)); if(codeMode === "py") setHL(e.line); }
+    else say("err", "<b>오류</b> " + esc(e && e.message ? e.message : e));
+    return;
+  }
+  var dirs = res.moves.map(function(m){ return m.d; }), lines = res.moves.map(function(m){ return m.line; });
+  startLevel(level);
+  var sim = simulate(dirs, level);
+  session = { dirs:dirs, lines:lines, eff:sim.eff, status:sim.status, failAt:sim.failAt, cps:sim.cps, cur:0 };
+  cp.slider.max = sim.eff; cp.slider.value = 0; cp.slider.disabled = sim.eff === 0;
+  cp.playBtn.disabled = sim.eff === 0; cp.firstBtn.disabled = false; cp.prevBtn.disabled = false; cp.nextBtn.disabled = false;
+  cp.outBox.textContent = res.out.length ? "출력: " + res.out.slice(-8).join(" | ") : "";
+  var cut = LV[level].cut, extra = res.truncated ? " (동메달 컷을 넘는 이동은 잘라냈습니다)" : "";
+  if(sim.status === "won"){
+    var md = medalFor(level, sim.eff);
+    say("ok", "<b>성공!</b> " + sim.eff + "수로 512 완성 — " + ["", "동메달", "은메달", "금메달", "금메달 (컷 초과 달성!)"][md] + (dirs.length > sim.eff ? " <span class='mut'>(이후 이동 " + (dirs.length - sim.eff) + "개는 무시됨)</span>" : ""));
+  } else if(sim.status === "invalid"){
+    say("err", "<b>실패</b> " + (sim.failAt + 1) + "번째 이동(" + ARROWS[dirs[sim.failAt]] + ", " + lines[sim.failAt] + "번째 줄)이 보드를 바꾸지 못합니다." + (codeMode === "py" ? "" : ""));
+  } else if(sim.status === "toomany"){
+    say("err", "<b>실패</b> " + sim.eff + "수 안에 512를 만들지 못했습니다 (동메달 컷 " + cut[2] + ")." + extra);
+  } else if(sim.status === "stuck"){
+    say("err", "<b>실패</b> " + sim.eff + "수에서 더 움직일 수 없습니다.");
+  } else {
+    say("err", "<b>실패</b> " + (sim.eff ? sim.eff + "수를 움직였지만 " : "이동이 없어 ") + "512를 만들지 못했습니다.");
+  }
+  syncSlider();
+  var mode = parseInt(cp.speedSel.value, 10);
+  if(cp.stepChk.checked || sim.eff === 0) return;
+  if(mode === 0) setStep(sim.eff, false); else startPlay();
+}
+function syncSlider(){
+  if(!session) return;
+  cp.slider.value = session.cur; cp.stepLbl.textContent = session.cur + " / " + session.eff;
+  cp.playBtn.textContent = playing ? "⏸" : "⏵";
+  if(codeMode === "py") setHL(session.cur > 0 ? session.lines[session.cur - 1] : 0);
+}
+function setStep(k, animate){
+  if(!session) return;
+  k = Math.max(0, Math.min(session.eff, k));
+  if(animate && k === session.cur + 1 && !won && !over){
+    core.move(session.dirs[session.cur]); movesTaken++; session.cur = k; afterMove(); actuate();
+  } else {
+    var j = Math.floor(k / CP), c = new Core(session.cps[j]);
+    for(var i = j * CP; i < k; i++) c.move(session.dirs[i]);
+    core = c; movesTaken = k; session.cur = k; won = over = false; clearMessage();
+    if(core.hasTarget()){ won = true; recordBest(); }
+    else if(movesTaken >= LV[level].cut[2] || !core.movesAvailable()) over = true;
+    actuate(true);
+  }
+  syncSlider();
+}
+function rate(){ var r = parseInt(cp.speedSel.value, 10); return r; }
+function startPlay(){
+  if(!session || session.eff === 0) return;
+  if(session.cur >= session.eff) setStep(0, false);
+  var r = rate();
+  if(r === 0){ setStep(session.eff, false); return; }
+  document.body.classList.toggle("fast", r > 10);
+  playing = true; playLast = performance.now(); playAcc = 0; syncSlider();
+  playRaf = requestAnimationFrame(playLoop);
+}
+function stopPlay(){ playing = false; cancelAnimationFrame(playRaf); document.body.classList.remove("fast"); if(session) cp.playBtn.textContent = "⏵"; }
+function playLoop(now){
+  if(!playing || !session) return;
+  var r = rate();
+  if(r === 0){ stopPlay(); setStep(session.eff, false); return; }
+  playAcc += (now - playLast) * r / 1000; playLast = now;
+  var n = Math.min(Math.floor(playAcc), session.eff - session.cur);
+  if(n > 0){
+    playAcc -= Math.floor(playAcc);
+    if(n === 1 && r <= 10) setStep(session.cur + 1, true);
+    else setStep(session.cur + n, false);
+  }
+  if(session.cur >= session.eff){ stopPlay(); syncSlider(); return; }
+  playRaf = requestAnimationFrame(playLoop);
+}
+cp.runBtn.onclick = runCode;
+cp.playBtn.onclick = function(){ if(playing){ stopPlay(); syncSlider(); } else startPlay(); };
+cp.firstBtn.onclick = function(){ stopPlay(); setStep(0, false); };
+cp.prevBtn.onclick = function(){ stopPlay(); if(session) setStep(session.cur - 1, false); };
+cp.nextBtn.onclick = function(){ stopPlay(); if(session){ document.body.classList.remove("fast"); setStep(session.cur + 1, true); } };
+cp.slider.addEventListener("input", function(){ stopPlay(); setStep(parseInt(cp.slider.value, 10), false); });
+cp.speedSel.addEventListener("change", function(){
+  var r = rate(); document.body.classList.toggle("fast", playing && r > 10);
+  if(playing && r === 0){ stopPlay(); setStep(session.eff, false); }
+});
+SPEEDS.forEach(function(s, i){ var o = document.createElement("option"); o.value = s[1]; o.textContent = s[0]; if(s[1] === 6) o.selected = true; cp.speedSel.appendChild(o); });
+cp.stepChk.addEventListener("change", function(){ if(cp.stepChk.checked) stopPlay(); });
+document.querySelector(".back-button").addEventListener("click", function(e){ e.preventDefault(); undo(); });
+
+/* ---------- init ---------- */
+function initCode(){
+  cp.pyArea.value = codeText; blockTree = textToTree(codeText);
+  clearSession(); applyMode(codeMode);
+}
+
+document.getElementById('moveLog').addEventListener('click', function(e){
+  var t = e.target; if(!t.classList || !t.classList.contains('ml')) return;
+  restoreTo(parseInt(t.getAttribute('data-i'),10));
+});
 
   </script>
 </body>
